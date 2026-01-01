@@ -38,6 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'hotelapp.apps.HotelappConfig',
+    'drf_yasg',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [
@@ -48,7 +50,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'rest_framework',
 ]
 
 ROOT_URLCONF = 'hotelmanagementsystem.urls'
@@ -90,7 +91,15 @@ pymysql.install_as_MySQLdb()
 
 AUTH_USER_MODEL = 'hotelapp.User'
 
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
 
+cloudinary.config(
+    cloud_name="dt1pa28g2",
+    api_key="824465552867193",
+    api_secret="A9MAKfzfQok2sZCjtIuhsDBTzis"
+)
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
 
