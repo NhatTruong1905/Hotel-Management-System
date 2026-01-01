@@ -3,31 +3,31 @@ from cloudinary.models import CloudinaryField
 from django.db import models
 
 class Role(models.Model):
-    role = models.CharField(max_length=50)
+    role = models.CharField(max_length=50, unique=True)
 
 class StatusRoom(models.Model):
-    status = models.CharField(max_length=50)
+    status = models.CharField(max_length=50, unique=True)
 
 class StatusBooking(models.Model):
-    status = models.CharField(max_length=50)
+    status = models.CharField(max_length=50, unique=True)
 
 class StatusPayment(models.Model):
-    status = models.CharField(max_length=50)
+    status = models.CharField(max_length=50, unique=True)
 
 class RoomType(models.Model):
-    type = models.CharField(max_length=50)
+    type = models.CharField(max_length=50, unique=True)
     price = models.FloatField()
     description = models.TextField(null=True, blank=True)
     capacity = models.IntegerField(default=2)
     number_of_beds = models.IntegerField(default=1)
 
 class Room(models.Model):
-    name = models.CharField(max_length=50)
+    name = models.CharField(max_length=50, unique=True)
     type = models.ForeignKey(RoomType, on_delete=models.SET_NULL, null=True)
     status = models.ForeignKey(StatusRoom, on_delete=models.SET_NULL, null=True)
 
 class Service(models.Model):
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, unique=True)
     price = models.FloatField()
     active = models.BooleanField(default=True)
     created_date = models.DateTimeField(auto_now_add=True)
@@ -44,7 +44,7 @@ class Customer(models.Model):
     special_request = models.TextField(null=True, blank=True)
 
 class PaymentMethod(models.Model):
-    name = models.CharField(max_length=50)
+    name = models.CharField(max_length=50, unique=True)
     active = models.BooleanField(default=True)
 
 class Payment(models.Model):
@@ -70,6 +70,7 @@ class BookingService(models.Model):
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True)
     service = models.ForeignKey(Service, on_delete=models.CASCADE, null=True)
     price_service = models.FloatField()
+    created_date = models.DateTimeField(auto_now_add=True)
 
 class BookingRoom(models.Model):
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True)
