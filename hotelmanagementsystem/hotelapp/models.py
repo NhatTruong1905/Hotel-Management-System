@@ -25,6 +25,7 @@ class Room(models.Model):
     name = models.CharField(max_length=50, unique=True)
     type = models.ForeignKey(RoomType, on_delete=models.SET_NULL, null=True)
     status = models.ForeignKey(StatusRoom, on_delete=models.SET_NULL, null=True)
+    image = CloudinaryField(default="https://res.cloudinary.com/dt1pa28g2/image/upload/v1767291496/image-room_hyezps.jpg")
 
 class Service(models.Model):
     name = models.CharField(max_length=100, unique=True)
