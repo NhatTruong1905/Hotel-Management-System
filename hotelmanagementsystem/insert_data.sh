@@ -23,7 +23,7 @@ room_statuses = [
     'cleaning',     # đang dọn dẹp
     'maintenance'   # đang bảo trì
 ]
-for s in rom_statuses:
+for s in room_statuses:
     StatusRoom.objects.get_or_create(status=s)
 
 booking_statuses = [
