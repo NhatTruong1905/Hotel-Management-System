@@ -2,20 +2,41 @@ from django.contrib.auth.models import AbstractUser
 from cloudinary.models import CloudinaryField
 from django.db import models
 
+
 class Role(models.Model):
     role = models.CharField(max_length=50, unique=True)
+
+    def __str__(self):
+        return self.role
+
 
 class StatusRoom(models.Model):
     status = models.CharField(max_length=50, unique=True)
 
+    def __str__(self):
+        return self.status
+
+
 class StatusBooking(models.Model):
     status = models.CharField(max_length=50, unique=True)
+
+    def __str__(self):
+        return self.status
+
 
 class StatusPayment(models.Model):
     status = models.CharField(max_length=50, unique=True)
 
+    def __str__(self):
+        return self.status
+
+
 class RoomType(models.Model):
     name = models.CharField(max_length=50, unique=True)
+
+    def __str__(self):
+        return self.name
+
 
 class RoomTypeDetail(models.Model):
     name = models.CharField(max_length=50, unique=True)
@@ -25,12 +46,21 @@ class RoomTypeDetail(models.Model):
     number_of_beds = models.IntegerField(default=1)
     type = models.ForeignKey(RoomType, on_delete=models.CASCADE, null=True, related_name='detail')
 
+    def __str__(self):
+        return self.name
+
+
 class Room(models.Model):
     name = models.CharField(max_length=50, unique=True)
     type_detail = models.ForeignKey(RoomTypeDetail, on_delete=models.SET_NULL, null=True)
     status = models.ForeignKey(StatusRoom, on_delete=models.SET_NULL, null=True)
-    image = CloudinaryField(default="https://res.cloudinary.com/dt1pa28g2/image/upload/v1767291496/image-room_hyezps.jpg")
+    image = CloudinaryField(
+        default="https://res.cloudinary.com/dt1pa28g2/image/upload/v1767291496/image-room_hyezps.jpg")
     description = models.TextField(null=True, blank=True)
+
+    def __str__(self):
+        return self.name
+
 
 class Service(models.Model):
     name = models.CharField(max_length=100, unique=True)
@@ -39,19 +69,33 @@ class Service(models.Model):
     created_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True)
 
+    def __str__(self):
+        return self.name
+
+
 class User(AbstractUser):
-    avatar = CloudinaryField(default='https://res.cloudinary.com/dt1pa28g2/image/upload/v1767275818/avatar-django_ayq31s.jpg')
+    avatar = CloudinaryField(
+        default='https://res.cloudinary.com/dt1pa28g2/image/upload/v1767275818/avatar-django_ayq31s.jpg')
     role = models.ForeignKey(Role, on_delete=models.SET_NULL, null=True)
     phone = models.CharField(max_length=15)
     address = models.TextField(null=False)
+
 
 class Customer(models.Model):
     user = models.OneToOneField(User, on_delete=models.SET_NULL, null=True)
     special_request = models.TextField(null=True, blank=True)
 
+    def __str__(self):
+        return f'{self.user.first_name} {self.user.last_name}'
+
+
 class PaymentMethod(models.Model):
     name = models.CharField(max_length=50, unique=True)
     active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.name
+
 
 class Payment(models.Model):
     type = models.ForeignKey(PaymentMethod, on_delete=models.SET_NULL, null=True)
@@ -59,10 +103,15 @@ class Payment(models.Model):
     booking = models.OneToOneField("Booking", on_delete=models.SET_NULL, null=True)
     status = models.ForeignKey(StatusPayment, on_delete=models.SET_NULL, null=True)
 
+    def __str__(self):
+        return f"{self.booking} - {self.status}"
+
+
 class Invoice(models.Model):
     total = models.FloatField()
     payment = models.ForeignKey(Payment, on_delete=models.SET_NULL, null=True)
     created_date = models.DateTimeField(auto_now_add=True)
+
 
 class Booking(models.Model):
     room = models.ManyToManyField(Room, through="BookingRoom")
@@ -72,19 +121,24 @@ class Booking(models.Model):
     adults = models.IntegerField()
     children = models.IntegerField()
 
+    def __str__(self):
+        return f"Khách hàng {self.customer}"
+
+
 class BookingService(models.Model):
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True)
     service = models.ForeignKey(Service, on_delete=models.CASCADE, null=True)
-    price_service = models.FloatField()
+    price_service = models.FloatField(blank=True, null=True)
     created_date = models.DateTimeField(auto_now_add=True)
+
 
 class BookingRoom(models.Model):
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True)
     room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True)
-    price_room = models.FloatField()
+    price_room = models.FloatField(blank=True, null=True)
     check_in = models.DateField()
     check_out = models.DateField()
     created_date = models.DateTimeField(auto_now_add=True)
 
-
-
+    def __str__(self):
+        return f"Phòng của {self.booking.customer}"
