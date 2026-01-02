@@ -21,7 +21,7 @@ const Room = ({ roomTypeId, roomGroupId }) => {
             if (q)
                 url += `&q=${q}`;
             if (roomTypeId)
-                url += `&type-detail-id=${roomTypeId}`;
+                url += `&type_id=${roomTypeId}`;
 
             if (roomGroupId)
                 url += `&group_id=${roomGroupId}`;
@@ -64,12 +64,12 @@ const Room = ({ roomTypeId, roomGroupId }) => {
 
     const renderItem = ({ item }) => (
         <List.Item
-            title={() => <View><Text style={[MyStyles.textBold, MyStyles.marginText]} >Loại phòng: {item.type_detail.name}.</Text></View>}
+            title={() => <View><Text style={[MyStyles.textBold, MyStyles.marginText]} >Loại phòng: {item.type.name}.</Text></View>}
             description={() => (
                 <View>
                     <Text style={[MyStyles.marginText]} numberOfLines={2}>{item.description}</Text>
-                    <Text style={[{color: 'red', fontWeight: 'bold'}, MyStyles.marginText]} >Sức chứa: {item.type_detail.capacity} người.</Text>
-                    <Text style={[{color: 'green', fontWeight: 'bold'}, MyStyles.marginText]}>Giá: {parseFloat(item.type_detail.price).toLocaleString("en-us")} VNĐ/Ngày.</Text>
+                    <Text style={[{color: 'red', fontWeight: 'bold'}, MyStyles.marginText]} >Sức chứa: {item.type.capacity} người.</Text>
+                    <Text style={[{color: 'green', fontWeight: 'bold'}, MyStyles.marginText]}>Giá: {parseFloat(item.type.price).toLocaleString("en-us")} VNĐ/Ngày.</Text>
                 </View>
             )}
             left={() => <Image source={{ uri: item.image }} style={MyStyles.avatar} />}

@@ -4,15 +4,16 @@ import { Chip, Divider } from "react-native-paper";
 import APIs, { endpoints } from "../utils/APIs";
 import MyStyles from "../styles/MyStyles";
 
-const RoomType = ({ setRoomTypeId, setRoomGroupId }) => {
+const RoomGroup = ({ setRoomTypeId, setRoomGroupId }) => {
     const [roomGroups, setRoomGroups] = useState([]);
     const [selectedGroupId, setSelectedGroupId] = useState(null);
     const [selectTypeId, setSelectedTypeId] = useState(null);
 
     const loadGroups = async () => {
         try {
-            let res = await APIs.get(endpoints["roomTypes"]);
+            let res = await APIs.get(endpoints["room-types"]);
             setRoomGroups(res.data);
+            console.log(res.data)
         } catch (error) {
             console.log("Error loading room types:", error);
         }
@@ -37,11 +38,11 @@ const RoomType = ({ setRoomTypeId, setRoomGroupId }) => {
     const types = []
     if (selectedGroupId === null) {
         roomGroups.forEach(g => {
-            types.push(...g.details);
+            types.push(...g.types);
         })
     }
     else {
-        types.push(...roomGroups.find(g => g.id === selectedGroupId).details);
+        types.push(...roomGroups.find(g => g.id === selectedGroupId).types);
     }
 
     return (
@@ -61,4 +62,4 @@ const RoomType = ({ setRoomTypeId, setRoomGroupId }) => {
     );
 };
 
-export default RoomType;
+export default RoomGroup;

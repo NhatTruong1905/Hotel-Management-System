@@ -1,4 +1,4 @@
-import RoomType from "../../components/RoomTypes"
+import RoomGroup from "../../components/RoomGroups"
 import Room from "../../components/Rooms";
 import { useState } from "react";
 
@@ -8,7 +8,7 @@ const Home = () => {
     const [roomGroupId, setRoomGroupId] = useState(null);
     return (
         <>
-            <RoomType setRoomTypeId={setRoomTypeId} setRoomGroupId={setRoomGroupId} />
+            <RoomGroup setRoomTypeId={setRoomTypeId} setRoomGroupId={setRoomGroupId} />
             <Room roomTypeId={roomTypeId} roomGroupId={roomGroupId} />
         </>
     )
