@@ -15,17 +15,22 @@ class StatusPayment(models.Model):
     status = models.CharField(max_length=50, unique=True)
 
 class RoomType(models.Model):
-    type = models.CharField(max_length=50, unique=True)
+    name = models.CharField(max_length=50, unique=True)
+
+class RoomTypeDetail(models.Model):
+    name = models.CharField(max_length=50, unique=True)
     price = models.FloatField()
     description = models.TextField(null=True, blank=True)
     capacity = models.IntegerField(default=2)
     number_of_beds = models.IntegerField(default=1)
+    type = models.ForeignKey(RoomType, on_delete=models.CASCADE, null=True, related_name='detail')
 
 class Room(models.Model):
     name = models.CharField(max_length=50, unique=True)
-    type = models.ForeignKey(RoomType, on_delete=models.SET_NULL, null=True)
+    type_detail = models.ForeignKey(RoomTypeDetail, on_delete=models.SET_NULL, null=True)
     status = models.ForeignKey(StatusRoom, on_delete=models.SET_NULL, null=True)
     image = CloudinaryField(default="https://res.cloudinary.com/dt1pa28g2/image/upload/v1767291496/image-room_hyezps.jpg")
+    description = models.TextField(null=True, blank=True)
 
 class Service(models.Model):
     name = models.CharField(max_length=100, unique=True)
