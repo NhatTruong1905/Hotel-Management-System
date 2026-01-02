@@ -11,7 +11,7 @@ class HandleURLImage(serializers.Serializer):
 class RoomTypeSerializer(serializers.ModelSerializer):
     class Meta:
         model = RoomType
-        fields = '__all__'
+        fields = ["id", "name"]
 
 class RoomTypeDetailSerializer(serializers.ModelSerializer):
     class Meta:

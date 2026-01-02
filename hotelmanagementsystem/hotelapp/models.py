@@ -23,11 +23,11 @@ class RoomTypeDetail(models.Model):
     description = models.TextField(null=True, blank=True)
     capacity = models.IntegerField(default=2)
     number_of_beds = models.IntegerField(default=1)
-    type = models.ForeignKey(RoomType, on_delete=models.CASCADE, null=True, related_name='detail')
+    type = models.ForeignKey(RoomType, on_delete=models.CASCADE, null=True, related_name='details')
 
 class Room(models.Model):
     name = models.CharField(max_length=50, unique=True)
-    type_detail = models.ForeignKey(RoomTypeDetail, on_delete=models.SET_NULL, null=True)
+    type_detail = models.ForeignKey(RoomTypeDetail, on_delete=models.SET_NULL, null=True, related_name='rooms')
     status = models.ForeignKey(StatusRoom, on_delete=models.SET_NULL, null=True)
     image = CloudinaryField(default="https://res.cloudinary.com/dt1pa28g2/image/upload/v1767291496/image-room_hyezps.jpg")
     description = models.TextField(null=True, blank=True)
