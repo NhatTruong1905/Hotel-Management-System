@@ -5,7 +5,8 @@ const BASE_URL = "http://192.168.1.4:8000/"
 
 export const endpoints = {
     "rooms": "/rooms/",
-    "roomTypes": "/rooms/types/"
+    "roomTypes": "/room-types/",
+    "roomTypeDetails": id => {`/room-types/${id}/details/`}
 }
 
 export default axios.create({

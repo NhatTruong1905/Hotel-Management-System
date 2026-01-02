@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { View } from "react-native"
 import APIs, { endpoints } from "../utils/APIs"
-import { Chip } from "react-native-paper";
+import { Chip, List } from "react-native-paper";
 import MyStyles from "../styles/MyStyles";
 
 
@@ -25,10 +25,16 @@ const RoomType = () => {
 
 
     return (
-        <View style={[MyStyles.row]}>
-            {roomTypes.map(r => <Chip key={r.id} icon="label" style={[MyStyles.margin]} >{r.type}</Chip>)}
+        <View style={[MyStyles.margin]} >
+            <List.AccordionGroup style={[MyStyles.row]}>
+                {roomTypes.map(type => (
+                    <List.Accordion key={type.id} id={type.id} title={type.name}>
+                        <List.Item title="First item" />
+                        <List.Item title="Second item" />
+                    </List.Accordion>
+                ))}
+            </List.AccordionGroup>
         </View>
     );
 }
-
 export default RoomType;
