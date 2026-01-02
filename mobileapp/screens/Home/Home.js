@@ -1,15 +1,16 @@
-import { View } from "react-native"
 import RoomType from "../../components/RoomTypes"
-import MyStyles from "../../styles/MyStyles";
 import Room from "../../components/Rooms";
+import { useState } from "react";
 
 
 const Home = () => {
+    const [roomTypeId, setRoomTypeId] = useState(null);
+    const [roomGroupId, setRoomGroupId] = useState(null);
     return (
-        <View style={[MyStyles.container, MyStyles.margin]} >
-            <RoomType />
-            <Room />
-        </View>
+        <>
+            <RoomType setRoomTypeId={setRoomTypeId} setRoomGroupId={setRoomGroupId} />
+            <Room roomTypeId={roomTypeId} roomGroupId={roomGroupId} />
+        </>
     )
 }
 
