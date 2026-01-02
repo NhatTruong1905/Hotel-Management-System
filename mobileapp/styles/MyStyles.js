@@ -14,7 +14,16 @@ export default StyleSheet.create({
         height: 120,
         borderRadius: 50
     },
+    padding: {
+        padding: 5
+    },
     margin: {
         margin: 5
+    },
+    marginText: {
+        margin: 2
+    },
+    textBold: {
+        fontWeight: "bold"
     }
 })

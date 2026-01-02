@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from hotelapp.models import Room, RoomTypeDetail, RoomType
+from hotelapp.models import Room, RoomType, RoomGroup
 
 
 class HandleURLImage(serializers.Serializer):
@@ -8,14 +8,14 @@ class HandleURLImage(serializers.Serializer):
         data["image"] = instance.image.url
         return data
 
+class RoomGroupSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = RoomGroup
+        fields = ["id", "name"]
+
 class RoomTypeSerializer(serializers.ModelSerializer):
     class Meta:
         model = RoomType
-        fields = '__all__'
-
-class RoomTypeDetailSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = RoomTypeDetail
         fields = '__all__'
 
 class RoomSerializer(serializers.ModelSerializer, HandleURLImage):
@@ -24,7 +24,7 @@ class RoomSerializer(serializers.ModelSerializer, HandleURLImage):
         fields = ['id', 'name', 'status', 'image', 'description']
 
 class RoomDetailSerializer(serializers.ModelSerializer, HandleURLImage):
-    type_detail = RoomTypeDetailSerializer()
+    type = RoomTypeSerializer()
     class Meta:
         model = RoomSerializer.Meta.model
-        fields = RoomSerializer.Meta.fields + ['type_detail']
+        fields = RoomSerializer.Meta.fields + ['type']

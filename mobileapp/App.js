@@ -5,7 +5,7 @@ import MyStyles from "./styles/MyStyles";
 
 const App = () => {
   return (
-    <View style={[MyStyles.container]} >
+    <View style={[MyStyles.container, MyStyles.padding]} >
       <Home />
     </View>
   )
