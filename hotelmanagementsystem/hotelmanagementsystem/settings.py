@@ -84,7 +84,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'hoteldb',
         'USER': 'root',
-        'PASSWORD': 'tuannv0505',
+        'PASSWORD': 'root@123',
         'HOST': ''
     }
 }

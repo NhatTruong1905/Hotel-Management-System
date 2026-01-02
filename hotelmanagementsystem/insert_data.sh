@@ -3,8 +3,8 @@ export DJANGO_SUPERUSER_EMAIL=admin@hotel.com
 export DJANGO_SUPERUSER_PASSWORD=Admin@123
 
 python manage.py createsuperuser --no-input || echo "SuperUser already exists!"
-
-python manage.py shell <<EOF
+export PYTHONIOENCODING=utf-8
+python manage.py shell -i python <<EOF
 from hotelapp.models import Role, StatusRoom, StatusBooking, StatusPayment, RoomType, Room, PaymentMethod, Service
 
 for r in ['Quản trị viên', 'Lễ tân', 'Nhân viên dọn phòng', 'Kế toán', 'Khách hàng']:
