@@ -5,9 +5,9 @@ from django.utils.html import mark_safe
 
 
 class RoomAdmin(admin.ModelAdmin):
-    list_display = ['name', 'type_detail', 'status']
+    list_display = ['name', 'type', 'status']
     search_fields = ['name', 'status__status', 'type_detail__type']
-    list_filter = ['type_detail__type']
+    list_filter = ['type__group']
     readonly_fields = ['image_room']
 
     def image_room(self, room):
@@ -15,8 +15,8 @@ class RoomAdmin(admin.ModelAdmin):
             f"<img src='{room.image.url}' alt='{room.name}' width='120px' />")
 
 
-class RoomTypeDetailAdmin(admin.ModelAdmin):
-    list_display = ['name', 'type', 'price', 'capacity', 'number_of_beds']
+class RoomTypeAdmin(admin.ModelAdmin):
+    list_display = ['name', 'group', 'price', 'capacity', 'number_of_beds']
     list_filter = ['price', 'number_of_beds']
 
 
@@ -206,8 +206,8 @@ class BookingAdmin(admin.ModelAdmin):
 
         for object in bookingform:
             if isinstance(object, BookingRoom):
-                if not object.price_room and object.room and object.room.type_detail:
-                    object.price_room = object.room.type_detail.price
+                if not object.price_room and object.room and object.room.group:
+                    object.price_room = object.room.group.price
             if isinstance(object, BookingService):
                 if not object.price_service and object.service:
                     object.price_service = object.service.price
@@ -237,7 +237,7 @@ admin_site = HotelManagementSystemAdminSite('hotelmanagement')
 
 # Register your models here.
 admin_site.register(Room, RoomAdmin)
-admin_site.register(RoomTypeDetail, RoomTypeDetailAdmin)
+admin_site.register(RoomType, RoomTypeAdmin)
 admin_site.register(Service, ServiceAdmin)
 admin_site.register(User, UserAdmin)
 admin_site.register(Customer, CustomerAdmin)
