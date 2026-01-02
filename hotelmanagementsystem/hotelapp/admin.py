@@ -30,6 +30,16 @@ class ServiceAdmin(admin.ModelAdmin):
 class UserAdmin(admin.ModelAdmin):
     list_display = ['username', 'email', 'phone', 'role']
     list_filter = ['role__role']
+    search_fields = ['username', 'phone', 'email']
+
+    def save_model(self, request, obj, form, change):
+        if change:
+            if 'password' in form.changed_data:
+                obj.set_password(obj.password)
+        else:
+            obj.set_password(obj.password)
+
+        super().save_model(request, obj, form, change)
 
 
 class CustomerAdmin(admin.ModelAdmin):
