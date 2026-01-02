@@ -1,5 +1,4 @@
 from django.contrib import admin
-from django.forms.widgets import ClearableFileInput
 
 from .models import *
 from django.utils.html import mark_safe
@@ -32,6 +31,18 @@ class UserAdmin(admin.ModelAdmin):
     list_filter = ['role__role']
     search_fields = ['username', 'phone', 'email']
 
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+
+        if not request.user.is_superuser:
+            permission_fields = ['is_superuser', 'is_staff', 'groups', 'user_permissions', 'last_login', 'date_joined']
+
+            for p in permission_fields:
+                if p in form.base_fields:
+                    del form.base_fields[p]
+
+        return form
+
     def save_model(self, request, obj, form, change):
         if change:
             if 'password' in form.changed_data:
@@ -39,12 +50,96 @@ class UserAdmin(admin.ModelAdmin):
         else:
             obj.set_password(obj.password)
 
+        if not request.user.is_superuser:
+            obj.is_staff = False
+            obj.is_superuser = False
+
+            if not obj.role:
+                khach_hang = Role.objects.get(role='Khách hàng')
+                obj.role = khach_hang
+
         super().save_model(request, obj, form, change)
+
+    def has_module_permission(self, request):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_view_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_add_permission(self, request):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_change_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        if obj and (obj.is_superuser or obj.is_staff):
+            return False
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_delete_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        return request.user.is_superuser
 
 
 class CustomerAdmin(admin.ModelAdmin):
     list_display = ['user__first_name', 'user__last_name', 'user__phone', 'user__address', 'special_request']
     search_fields = ['user__phone']
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name == "user":
+            kwargs["queryset"] = User.objects.filter(role__role='Khách hàng')
+
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+    def has_module_permission(self, request):
+        if not request.user.is_authenticated:
+            return False
+
+        return request.user.is_superuser or (request.user.role and request.user.role.role == 'Lễ tân')
+
+    def has_view_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        return request.user.is_superuser or (request.user.role and request.user.role.role == 'Lễ tân')
+
+    def has_add_permission(self, request):
+        if not request.user.is_authenticated:
+            return False
+
+        return request.user.is_superuser or (request.user.role and request.user.role.role == 'Lễ tân')
+
+    def has_change_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        return request.user.is_superuser or (request.user.role and request.user.role.role == 'Lễ tân')
+
+    def has_delete_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        return request.user.is_superuser or (request.user.role and request.user.role.role == 'Lễ tân')
 
 
 class BookingServiceInline(admin.StackedInline):
@@ -63,6 +158,48 @@ class BookingAdmin(admin.ModelAdmin):
     list_display = ['customer', 'adults', 'children', 'status']
     search_fields = ['status__status', 'customer__user__last_name']
     inlines = [BookingRoomInline, BookingServiceInline, ]
+
+    def has_module_permission(self, request):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        if request.user.is_staff and request.user.role.role == "Lễ tân":
+            return True
+        return False
+
+    def has_view_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_add_permission(self, request):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_change_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_delete_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return False
 
     def save_formset(self, request, form, formset, change):
         bookingform = formset.save(commit=False)
