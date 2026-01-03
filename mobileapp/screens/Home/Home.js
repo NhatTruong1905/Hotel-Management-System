@@ -8,8 +8,10 @@ const Home = () => {
     const [roomGroupId, setRoomGroupId] = useState(null);
     return (
         <>
+
             {/* <RoomGroup setRoomTypeId={setRoomTypeId} setRoomGroupId={setRoomGroupId} /> */}
             {/* <Room roomTypeId={roomTypeId} roomGroupId={roomGroupId} /> */}
+
         </>
     )
 }

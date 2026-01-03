@@ -26,6 +26,12 @@ export default StyleSheet.create({
     textBold: {
         fontWeight: "bold"
     },
+    gap: {
+        gap: 8
+    },
+    alignItems: {
+        alignItems: "center"
+    },
     title: {
         fontSize: 30,
         fontWeight: "bold",

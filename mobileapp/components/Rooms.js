@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { FlatList, Image, View, Text } from "react-native";
-import { ActivityIndicator, List, Searchbar } from "react-native-paper";
+import { ActivityIndicator, Button, List, Searchbar, TextInput } from "react-native-paper";
 import MyStyles from "../styles/MyStyles";
 import APIs, { endpoints } from "../utils/APIs";
 
@@ -9,30 +9,38 @@ const Room = ({ roomTypeId, roomGroupId }) => {
     const [loading, setLoading] = useState(false);
     const [page, setPage] = useState(1);
     const [q, setQ] = useState("");
+    const [minPrice, setMinPrice] = useState("");
+    const [maxPrice, setMaxPrice] = useState("");
+    const [filterMinPrice, setFilterMinPrice] = useState("");
+    const [filterMaxPrice, setFilterMaxPrice] = useState("");
+
 
     const loadRooms = async () => {
-        if (page === 0)
-            return;
+        if (page === 0) return;
 
         try {
             setLoading(true);
             let url = `${endpoints["rooms"]}?page=${page}`;
 
-            if (q)
-                url += `&q=${q}`;
-            if (roomTypeId)
-                url += `&type_id=${roomTypeId}`;
-
-            if (roomGroupId)
-                url += `&group_id=${roomGroupId}`;
+            if (q) url += `&q=${q}`;
+            if (roomTypeId) url += `&type_id=${roomTypeId}`;
+            if (roomGroupId) url += `&group_id=${roomGroupId}`;
+            if (filterMinPrice) url += `&price_min=${filterMinPrice}`;
+            if (filterMaxPrice) url += `&price_max=${filterMaxPrice}`;
 
             let res = await APIs.get(url);
+            console.log(res.data.results.map(r => r.type.price));
 
             if (page === 1) {
                 setRooms(res.data.results);
             }
             else {
-                setRooms(prev => [...prev, ...res.data.results]);
+                setRooms(prev => {
+                    const newResults = res.data.results.filter(
+                        newItem => !prev.some(oldItem => oldItem.id === newItem.id)
+                    );
+                    return [...prev, ...newResults];
+                });
             }
 
             if (res.data.next === null) {
@@ -47,14 +55,14 @@ const Room = ({ roomTypeId, roomGroupId }) => {
 
     useEffect(() => {
         const timer = setTimeout(() => {
-            setPage(1);
+            loadRooms();
         }, 500);
         return () => clearTimeout(timer);
-    }, [q, roomTypeId, roomGroupId]);
+    }, [q, page, roomTypeId, roomGroupId, filterMinPrice, filterMaxPrice]);
 
     useEffect(() => {
-        loadRooms();
-    }, [page]); 
+        setPage(1);
+    }, [q, roomGroupId, roomTypeId, filterMinPrice, filterMaxPrice]); 
 
     const loadMore = () => {
         if (!loading && page > 0) {
@@ -77,22 +85,41 @@ const Room = ({ roomTypeId, roomGroupId }) => {
         />
     );
 
+
     return (
-        <View style={{ flex: 1 }}>
+        <>
             <Searchbar 
                 placeholder="Tìm phòng..." 
                 value={q} 
                 onChangeText={setQ} 
                 style={{ margin: 10 }}
             />
+            <View style={[MyStyles.row, MyStyles.padding, {paddingTop: 1}, MyStyles.alignItems, MyStyles.gap]}>
+                <TextInput 
+                        value={minPrice}
+                        onChangeText={(text) => setMinPrice(text)} 
+                        mode="outlined" placeholder="Giá từ (VNĐ)" 
+                        keyboardType="numeric" style={{ flex: 1 }}
+                />
+                <TextInput 
+                        value={maxPrice}
+                        onChangeText={(text) => setMaxPrice(text)} 
+                        mode="outlined" 
+                        placeholder="Đến giá (VNĐ)" 
+                        keyboardType="numeric" 
+                        style={{ flex: 1 }}
+                />
+                <Button mode="contained" onPress={() => {setFilterMinPrice(minPrice); setFilterMaxPrice(maxPrice)}}>Lọc</Button>
+            </View>
             <FlatList 
+                keyExtractor={(item) => item.id.toString()}
                 data={rooms}
                 renderItem={renderItem}
                 onEndReachedThreshold={0.5} 
                 onEndReached={loadMore} 
                 ListFooterComponent={loading && <ActivityIndicator size="large" style={{ margin: 10 }} />}
             />
-        </View>
+        </>
     );
 };
 
