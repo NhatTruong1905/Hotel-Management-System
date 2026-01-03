@@ -15,7 +15,6 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
@@ -26,7 +25,6 @@ SECRET_KEY = 'django-insecure-tt*7xhmlzr@tcl%h^dc872mantzj*t*@ygv&ib82r&4=)@3pei
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
-
 
 # Application definition
 
@@ -40,7 +38,8 @@ INSTALLED_APPS = [
     'hotelapp.apps.HotelappConfig',
     'drf_yasg',
     'rest_framework',
-    'corsheaders'
+    'corsheaders',
+    'oauth2_provider',
 ]
 
 MIDDLEWARE = [
@@ -53,6 +52,14 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'oauth2_provider.contrib.rest_framework.OAuth2Authentication',
+    )
+}
+
+
 
 CORS_ALLOW_ALL_ORIGINS = True
 
@@ -75,7 +82,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'hotelmanagementsystem.wsgi.application'
 
-
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
@@ -84,8 +90,8 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'hoteldb',
         'USER': 'root',
-        'PASSWORD': 'tuannv0505',
-        # 'PASSWORD': 'root@123',
+        # 'PASSWORD': 'tuannv0505',
+        'PASSWORD': 'root@123',
         'HOST': ''
     }
 }
@@ -123,7 +129,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
@@ -135,7 +140,6 @@ USE_I18N = True
 
 USE_TZ = True
 
-
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
@@ -145,3 +149,6 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+CLIENT_ID = "iC4R7nNaSrGI2kO61QzDxTHm8bqYjiYlCgnCdeS1"
+CLIENT_SECRET = "mwLZecAIUZhVmbDS6D2q38UFP8KP0oMSfJcUhk5a3m0ZuGec2wR7Fcl16RjECuT0NZAhDZVpDEK1N5OYillMWj2mfg6UzZL48mqCh9lhEuiZr2DGamX4lDytRAn8MYhB"

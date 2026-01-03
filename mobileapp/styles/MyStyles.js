@@ -5,7 +5,7 @@ export default StyleSheet.create({
         flex: 1,
         marginTop: 60
     },
-    row : {
+    row: {
         flexDirection: "row",
         flexWrap: "wrap"
     },
@@ -15,10 +15,10 @@ export default StyleSheet.create({
         borderRadius: 50
     },
     padding: {
-        padding: 5
+        padding: 10
     },
     margin: {
-        margin: 5
+        margin: 8
     },
     marginText: {
         margin: 2
@@ -31,5 +31,11 @@ export default StyleSheet.create({
     },
     alignItems: {
         alignItems: "center"
+    },
+    title: {
+        fontSize: 30,
+        fontWeight: "bold",
+        color: "blue", 
+        alignSelf:"center"
     }
 })
