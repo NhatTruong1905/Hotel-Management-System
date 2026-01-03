@@ -94,7 +94,7 @@ const Room = ({ roomTypeId, roomGroupId }) => {
                 onChangeText={setQ} 
                 style={{ margin: 10 }}
             />
-            <View style={[MyStyles.row, MyStyles.padding, MyStyles.alignItems, MyStyles.gap]}>
+            <View style={[MyStyles.row, MyStyles.padding, {paddingTop: 1}, MyStyles.alignItems, MyStyles.gap]}>
                 <TextInput 
                         value={minPrice}
                         onChangeText={(text) => setMinPrice(text)} 

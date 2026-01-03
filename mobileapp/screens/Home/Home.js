@@ -9,7 +9,7 @@ const Home = () => {
     return (
         <>
             <RoomGroup setRoomTypeId={setRoomTypeId} setRoomGroupId={setRoomGroupId} />
-            {/* <Room roomTypeId={roomTypeId} roomGroupId={roomGroupId} /> */}
+            <Room roomTypeId={roomTypeId} roomGroupId={roomGroupId} />
         </>
     )
 }
