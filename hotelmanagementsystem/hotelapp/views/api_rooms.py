@@ -18,15 +18,15 @@ class RoomView(viewsets.ViewSet, generics.ListAPIView):
 
         q = self.request.query_params.get("q")
         if q:
-            queryset = queryset.filter(Q(type__name__icontains=q) | Q(description__icontains=q))
+            queryset = queryset.filter_by_content(q)
 
         group_id = self.request.query_params.get("group_id")
         if group_id:
-            queryset = queryset.filter(type__group_id=group_id)
+            queryset = queryset.filter_by_group(group_id)
 
         type_id = self.request.query_params.get("type_id")
         if type_id:
-            queryset = queryset.filter(type_id=type_id)
+            queryset = queryset.filter_by_type(type_id)
 
         return queryset
 
