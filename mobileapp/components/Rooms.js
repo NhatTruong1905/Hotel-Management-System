@@ -1,8 +1,9 @@
 import { useEffect, useState, useCallback } from "react";
-import { FlatList, Image, View, Text } from "react-native";
-import { ActivityIndicator, Button, List, Searchbar, TextInput } from "react-native-paper";
+import { FlatList, Image, View, Text, TouchableOpacity } from "react-native";
+import { ActivityIndicator, Button, Chip, Icon, List, Searchbar, TextInput } from "react-native-paper";
 import MyStyles from "../styles/MyStyles";
 import APIs, { endpoints } from "../utils/APIs";
+import DateTimePicker from '@react-native-community/datetimepicker';
 
 const Room = ({ roomTypeId, roomGroupId }) => {
     const [rooms, setRooms] = useState([]);
@@ -13,6 +14,7 @@ const Room = ({ roomTypeId, roomGroupId }) => {
     const [maxPrice, setMaxPrice] = useState("");
     const [filterMinPrice, setFilterMinPrice] = useState("");
     const [filterMaxPrice, setFilterMaxPrice] = useState("");
+    const [myDate, setMyDate] = useState(new Date());
 
 
     const loadRooms = async () => {
@@ -71,7 +73,7 @@ const Room = ({ roomTypeId, roomGroupId }) => {
     };
 
     const renderItem = ({ item }) => (
-        <List.Item
+        <List.Item style={[MyStyles.padding]}
             title={() => <View><Text style={[MyStyles.textBold, MyStyles.marginText]} >Loại phòng: {item.type.name}.</Text></View>}
             description={() => (
                 <View>
@@ -94,6 +96,15 @@ const Room = ({ roomTypeId, roomGroupId }) => {
                 onChangeText={setQ} 
                 style={{ margin: 10 }}
             />
+
+            <View style={[MyStyles.row, MyStyles.padding, {justifyContent: "space-between", paddingTop: 1, paddingVertical: 5}]} >
+                <View style={[MyStyles.row, MyStyles.alignItems]}>
+                    <Chip onPress={() => {}}><Icon color="black" source="rotate-right" size={30} ></Icon></Chip>
+                    <DateTimePicker value={myDate} mode="datetime" display="default"/>
+                </View>
+                <Button mode="contained" >Lọc ngày</Button>
+            </View>
+
             <View style={[MyStyles.row, MyStyles.padding, {paddingTop: 1}, MyStyles.alignItems, MyStyles.gap]}>
                 <TextInput 
                         value={minPrice}
@@ -109,7 +120,7 @@ const Room = ({ roomTypeId, roomGroupId }) => {
                         keyboardType="numeric" 
                         style={{ flex: 1 }}
                 />
-                <Button mode="contained" onPress={() => {setFilterMinPrice(minPrice); setFilterMaxPrice(maxPrice)}}>Lọc</Button>
+                <Button mode="contained" onPress={() => {setFilterMinPrice(minPrice); setFilterMaxPrice(maxPrice)}}> Lọc giá  </Button>
             </View>
             <FlatList 
                 keyExtractor={(item) => item.id.toString()}
@@ -121,6 +132,8 @@ const Room = ({ roomTypeId, roomGroupId }) => {
             />
         </>
     );
+
 };
+
 
 export default Room;
