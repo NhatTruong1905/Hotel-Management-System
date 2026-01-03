@@ -13,3 +13,9 @@ class RoomQuerySet(models.QuerySet):
 
     def filter_by_content(self, q):
         return self.filter(Q(type__name__icontains=q) | Q(description__icontains=q))
+
+    def filter_by_price_min(self, price):
+        return self.filter(type__price__gte=price)
+
+    def filter_by_price_max(self, price):
+        return self.filter(type__price__lte=price)

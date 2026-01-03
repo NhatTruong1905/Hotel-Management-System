@@ -1,8 +1,7 @@
-from django.db.models import Q
 from rest_framework import viewsets, generics, status
 from rest_framework.response import Response
 
-from hotelapp.models import Room, RoomGroup, RoomType
+from hotelapp.models import Room, RoomGroup
 from hotelapp import paginators
 from hotelapp.serializers import serializer_rooms
 from rest_framework.decorators import action
@@ -27,6 +26,14 @@ class RoomView(viewsets.ViewSet, generics.ListAPIView):
         type_id = self.request.query_params.get("type_id")
         if type_id:
             queryset = queryset.filter_by_type(type_id)
+
+        price_min = self.request.query_params.get("price_min")
+        if price_min:
+            queryset = queryset.filter_by_price_min(price_min)
+
+        price_max = self.request.query_params.get("price_max")
+        if price_max:
+            queryset = queryset.filter_by_price_max(price_max)
 
         return queryset
 

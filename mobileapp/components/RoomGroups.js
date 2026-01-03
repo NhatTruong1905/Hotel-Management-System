@@ -13,7 +13,6 @@ const RoomGroup = ({ setRoomTypeId, setRoomGroupId }) => {
         try {
             let res = await APIs.get(endpoints["room-types"]);
             setRoomGroups(res.data);
-            console.log(res.data)
         } catch (error) {
             console.log("Error loading room types:", error);
         }
@@ -49,14 +48,14 @@ const RoomGroup = ({ setRoomTypeId, setRoomGroupId }) => {
         <View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[MyStyles.padding]}>
                 <Chip onPress={() => changeGroupId(null)} style={{marginRight: 10,}} selected={selectedGroupId === null} >Tất cả</Chip>
-                {roomGroups.map(group => <Chip key={group.id} onPress={() => changeGroupId(group.id)} style={[MyStyles.textBold, {marginRight: 10}]} selected={selectedGroupId === group.id} >{group.name}</Chip>)}
+                {roomGroups.map((group, i) => <Chip key={`group-${group.id}-${i}`} onPress={() => changeGroupId(group.id)} style={[MyStyles.textBold, {marginRight: 10}]} selected={selectedGroupId === group.id} >{group.name}</Chip>)}
             </ScrollView>
 
             <Divider style={[MyStyles.margin]} />
 
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[MyStyles.padding]}>
                 <Chip onPress={() => changeTypeId(null)} style={{marginRight: 8,}} selected={selectTypeId === null} >Tất cả</Chip>
-                {types.map(detail => <Chip key={detail.id} onPress={() => changeTypeId(detail.id)} style={{marginRight: 8,}} selected={selectTypeId === detail.id} >{detail.name}</Chip>)}
+                {types.map((detail, i) => <Chip key={`detail-${detail.id}-${i}`} onPress={() => changeTypeId(detail.id)} style={{marginRight: 8,}} selected={selectTypeId === detail.id} >{detail.name}</Chip>)}
             </ScrollView>
         </View>
     );
