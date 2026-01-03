@@ -46,14 +46,14 @@ const RoomGroup = ({ setRoomTypeId, setRoomGroupId }) => {
 
     return (
         <View>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[MyStyles.padding]}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[MyStyles.padding, {paddingBottom: 1}]}>
                 <Chip onPress={() => changeGroupId(null)} style={{marginRight: 10,}} selected={selectedGroupId === null} >Tất cả</Chip>
                 {roomGroups.map((group, i) => <Chip key={`group-${group.id}-${i}`} onPress={() => changeGroupId(group.id)} style={[MyStyles.textBold, {marginRight: 10}]} selected={selectedGroupId === group.id} >{group.name}</Chip>)}
             </ScrollView>
 
             <Divider style={[MyStyles.margin]} />
 
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[MyStyles.padding]}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[MyStyles.padding, {paddingVertical: 1}]}>
                 <Chip onPress={() => changeTypeId(null)} style={{marginRight: 8,}} selected={selectTypeId === null} >Tất cả</Chip>
                 {types.map((detail, i) => <Chip key={`detail-${detail.id}-${i}`} onPress={() => changeTypeId(detail.id)} style={{marginRight: 8,}} selected={selectTypeId === detail.id} >{detail.name}</Chip>)}
             </ScrollView>
