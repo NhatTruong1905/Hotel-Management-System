@@ -35,7 +35,11 @@ export default StyleSheet.create({
     title: {
         fontSize: 30,
         fontWeight: "bold",
-        color: "blue", 
-        alignSelf:"center"
+        color: "blue",
+        alignSelf: "center"
+    }, avatarCustomer: {
+        width: 100,
+        height: 100,
+        borderRadius: 50
     }
 })
