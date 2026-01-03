@@ -9,7 +9,7 @@ from rest_framework.decorators import action
 
 
 class RoomView(viewsets.ViewSet, generics.ListAPIView):
-    queryset = Room.objects.filter(status=1)
+    queryset = Room.objects.available()
     serializer_class = serializer_rooms.RoomDetailSerializer
     pagination_class = paginators.ItemPaginator
 

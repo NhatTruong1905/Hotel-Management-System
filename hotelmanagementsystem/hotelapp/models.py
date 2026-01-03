@@ -1,6 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from cloudinary.models import CloudinaryField
 from django.db import models
+from hotelapp.querysets import queryset_rooms
 
 
 class Role(models.Model):
@@ -57,6 +58,8 @@ class Room(models.Model):
     image = CloudinaryField(
         default="https://res.cloudinary.com/dt1pa28g2/image/upload/v1767291496/image-room_hyezps.jpg")
     description = models.TextField(null=True, blank=True)
+
+    objects = queryset_rooms.RoomQuerySet.as_manager()
 
     def __str__(self):
         return self.name
