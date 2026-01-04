@@ -13,7 +13,7 @@ class RoomGroupSerializer(serializers.ModelSerializer):
         model = RoomGroup
         fields = ["id", "name"]
 
-class RoomTypeSerializer(serializers.ModelSerializer):
+class RoomTypeSerializer(serializers.ModelSerializer, HandleURLImage):
     class Meta:
         model = RoomType
         fields = '__all__'

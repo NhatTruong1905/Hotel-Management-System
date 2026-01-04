@@ -46,6 +46,10 @@ class RoomType(models.Model):
     capacity = models.IntegerField(default=2)
     number_of_beds = models.IntegerField(default=1)
     group = models.ForeignKey(RoomGroup, on_delete=models.CASCADE, null=True, related_name='types')
+    image = CloudinaryField(
+        default="https://res.cloudinary.com/dt1pa28g2/image/upload/v1767291496/image-room_hyezps.jpg")
+
+    objects = queryset_rooms.RoomTypeQuerySet.as_manager()
 
     def __str__(self):
         return self.name
@@ -140,7 +144,7 @@ class BookingService(models.Model):
 
 class BookingRoom(models.Model):
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True)
-    room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True)
+    room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True, related_name='booking_rooms')
     price_room = models.FloatField(blank=True, null=True)
     check_in = models.DateField()
     check_out = models.DateField()

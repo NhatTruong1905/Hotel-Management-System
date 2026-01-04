@@ -12,7 +12,7 @@ const Tab = createBottomTabNavigator()
 const TabNavigator = () => {
   return (
     <Tab.Navigator>
-      <Tab.Screen name="Home" component={Home} options={{title: "Traveleka", tabBarIcon: () => <Icon source="home" size={30} />}}/>
+      <Tab.Screen name="Home" component={Home} options={{title: "Trang chủ", tabBarIcon: () => <Icon source="home" size={30} />}}/>
       <Tab.Screen name="Đăng nhập" component={Login} options={{title: "Đăng nhập", tabBarIcon: () => <Icon source="login" size={30} />}}/>
       <Tab.Screen name="Đăng ký" component={Register} options={{title: "Đăng ký", tabBarIcon: () => <Icon source="account" size={30} />}}/>
     </Tab.Navigator>

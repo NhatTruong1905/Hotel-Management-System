@@ -10,10 +10,10 @@ from hotelapp.models import Role, StatusRoom, StatusBooking, StatusPayment, Room
 for r in ['Quản trị viên', 'Lễ tân', 'Nhân viên dọn phòng', 'Kế toán', 'Khách hàng']:
     Role.objects.get_or_create(role=r)
 
-for s in ['Còn trống', 'Đang có khách', 'Đang dọn dẹp', 'Đang bảo trì']:
+for s in ['Có thể sử dụng', 'Đang dọn dẹp', 'Đang bảo trì']:
     StatusRoom.objects.get_or_create(status=s)
 
-for s in ['Xác nhận giữ chỗ', 'Chờ xác nhận', 'Đã xác nhận', 'Đã nhận phòng', 'Đã trả phòng', 'Đã huỷ']:
+for s in ['Xác nhận giữ chỗ', 'Giữ chỗ thành công', 'Đã nhận phòng', 'Đã trả phòng', 'Đã huỷ']:
     StatusBooking.objects.get_or_create(status=s)
 
 for s in ['Chưa thanh toán', 'Đã thanh toán']:
@@ -22,7 +22,7 @@ for s in ['Chưa thanh toán', 'Đã thanh toán']:
 for m in ['Tiền mặt', 'Chuyển khoản', 'Ví điện tử']:
     PaymentMethod.objects.get_or_create(name=m)
 
-st_empty, _ = StatusRoom.objects.get_or_create(status='Còn trống')
+st_empty, _ = StatusRoom.objects.get_or_create(status='Có thể sử dụng')
 rg_thuong, _ = RoomGroup.objects.get_or_create(name='Thường')
 rg_vip, _ = RoomGroup.objects.get_or_create(name='Vip')
 
