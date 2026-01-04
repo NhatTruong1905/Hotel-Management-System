@@ -46,13 +46,17 @@ const Login = () => {
     }
 
     const login = async () => {
+        console.log(user);
         if (validate() === true) {
             try {
                 setLoading(true)
                 let res = await APIs.post(endpoints['login'], {
-                    ...user,
-                    'client_id': 'iC4R7nNaSrGI2kO61QzDxTHm8bqYjiYlCgnCdeS1',
-                    'client_secret': 'mwLZecAIUZhVmbDS6D2q38UFP8KP0oMSfJcUhk5a3m0ZuGec2wR7Fcl16RjECuT0NZAhDZVpDEK1N5OYillMWj2mfg6UzZL48mqCh9lhEuiZr2DGamX4lDytRAn8MYhB',
+                    "username": user.name,
+                    "password": user.password,
+                    // 'client_id': 'iC4R7nNaSrGI2kO61QzDxTHm8bqYjiYlCgnCdeS1',
+                    // 'client_secret': 'mwLZecAIUZhVmbDS6D2q38UFP8KP0oMSfJcUhk5a3m0ZuGec2wR7Fcl16RjECuT0NZAhDZVpDEK1N5OYillMWj2mfg6UzZL48mqCh9lhEuiZr2DGamX4lDytRAn8MYhB',
+                    'client_id': 'qgLsdlwhZGNlOb9NX5G2b95fAIS4ese43bDngiJ1',
+                    'client_secret': 'LYIlj9LFBVL88zTSefQbGWbTDrEZy8zQEuE03GpmUtCclOqFqk1GqxgMzZU402TRnj517IyTt32uuvMVWFQpjPJJcS2F4JFuSDpEQajDOkC68iVd7vlD1po6ihw1XdWi',
                     'grant_type': 'password'
                 })
 
@@ -84,7 +88,7 @@ const Login = () => {
 
     return (
         <View style={MyStyles.padding}>
-            <Text style={MyStyles.title}>ĐĂNG NHẬP KHÁCH HÀNG</Text>
+            <Text style={MyStyles.title}>ĐĂNG NHẬP</Text>
             <ScrollView>
 
                 <HelperText type="error" visible={errMsg}>

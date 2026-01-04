@@ -16,6 +16,7 @@ const TabNavigator = () => {
   const [user,] = useContext(UserContext)
   return (
     <Tab.Navigator>
+
       <Tab.Screen name="Home" component={Home} options={{ title: "Traveleka", tabBarIcon: () => <Icon source="home" size={30} /> }} />
       {user === null ? <>
         <Tab.Screen name="Đăng nhập" component={Login} options={{ title: "Đăng nhập", tabBarIcon: () => <Icon source="login" size={30} /> }} />
@@ -23,7 +24,6 @@ const TabNavigator = () => {
       </> : <>
         <Tab.Screen name="Profile" component={User} options={{ title: "Profile", tabBarIcon: () => <Icon source="profile" size={30} /> }} />
       </>}
-
     </Tab.Navigator>
   )
 }

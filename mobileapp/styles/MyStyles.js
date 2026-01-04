@@ -41,5 +41,22 @@ export default StyleSheet.create({
         width: 100,
         height: 100,
         borderRadius: 50
+    },
+    badge: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 6,
+        paddingHorizontal: 10,
+        paddingVertical: 4,
+        borderRadius: 12,
+        backgroundColor: "white"
+    },
+    badgeText: {
+        fontWeight: "600",
+        fontSize: 13
+    },
+    price: {
+        fontWeight: "bold",
+        fontSize: 16
     }
 })
