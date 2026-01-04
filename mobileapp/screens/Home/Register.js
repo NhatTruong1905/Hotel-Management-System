@@ -141,7 +141,7 @@ const Register = () => {
 
     return (
         <View style={MyStyles.padding}>
-            <Text style={MyStyles.title}>ĐĂNG KÝ KHÁCH HÀNG</Text>
+            <Text style={MyStyles.title}>ĐĂNG KÝ</Text>
             <ScrollView>
 
                 <HelperText type="error" visible={errMsg}>
