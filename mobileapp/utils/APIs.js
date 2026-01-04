@@ -1,13 +1,24 @@
 import axios from "axios"
 
 // const BASE_URL = "http://127.0.0.1:8000/"
-const BASE_URL = "http://192.168.1.4:8000/"
-// const BASE_URL = "http://192.168.106.1:8000/"
+// const BASE_URL = "http://192.168.1.4:8000/"
+const BASE_URL = "http://192.168.106.1:8000/"
 
 export const endpoints = {
     "rooms": "/rooms/",
     "room-types": "/room-types/",
-    'register': "/users/"
+    'register': "/users/",
+    'login': "/o/token/",
+    'current-user':"/users/current-user/"
+}
+
+export const authAPIs = (token) => {
+    return axios.create({
+        baseURL: BASE_URL,
+        headers:{
+            'Authorization': `Bearer ${token}`
+        }
+    })
 }
 
 export default axios.create({
