@@ -1,7 +1,8 @@
+from oauthlib.uri_validate import query
 from rest_framework import viewsets, generics, status, parsers, permissions
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.views import APIView
+import os
 
 from hotelapp.models import User
 from hotelapp.serializers import serializer_users
@@ -23,25 +24,22 @@ class UserView(viewsets.ViewSet, generics.CreateAPIView):
     def get_current_user(self, request):
         return Response(serializer_users.UserSerializer(request.user).data, status=status.HTTP_200_OK)
 
-
-class LoginView(APIView):
-    def post(self, request):
+    @action(methods=['post'], url_path="login", detail=False)
+    def login_user(self, request, *args, **kwargs):
         username = request.data.get('username')
         password = request.data.get('password')
-        client_id = request.data.get('client_id')
-        client_secret = request.data.get('client_secret')
 
         if not username or not password:
             return Response({'error': 'Vui lòng nhập username hoặc password chính xác'},
                             status=status.HTTP_400_BAD_REQUEST)
 
-        urlOauth2 = 'http://127.0.0.1:8000/o/token/'
+        urlOauth2 = request.build_absolute_uri('/o/token/')
 
         data = {
             'username': username,
             'password': password,
-            'client_id': client_id,
-            'client_secret': client_secret,
+            'client_id': os.getenv('OAUTH2_CLIENT_ID'),
+            'client_secret': os.getenv('OAUTH2_CLIENT_SECRET'),
             'grant_type': 'password',
         }
 

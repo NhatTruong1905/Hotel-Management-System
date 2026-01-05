@@ -24,6 +24,8 @@ const Login = () => {
     const [loading, setLoading] = useState(false);
     const [, dispatch] = useContext(HotelUserContext)
 
+    fetch(``)
+    
     const validate = () => {
         for (let i of info) {
             if (!user[i.field]) {
@@ -53,10 +55,7 @@ const Login = () => {
 
                 const form = new FormData();
                 form.append('username', user.username);
-                form.append('password', user.password);
-                form.append('client_id', CLIENT_ID);
-                form.append('client_secret', CLIENT_SECRET);
-                form.append('grant_type', 'password');
+                form.append('password', user.password); 
 
                 console.info(form)
 
@@ -68,6 +67,9 @@ const Login = () => {
                 console.info(res.data)
                 console.info(res.data.access_token)
                 console.info("===========TEST 1")
+                if(res.data.error){
+                    setErrMsg("Username hoặc password sai! Vui lòng thử lại!")
+                }
 
                 await AsyncStorage.setItem('token', res.data.access_token)
 
@@ -86,7 +88,7 @@ const Login = () => {
             } catch (ex) {
                 if (ex.response) {
                     if (ex.response.status === 400) {
-                        setErrMsg("Username hoặc password không đúng")
+                        setErrMsg("Đăng nhập thất bại")
                         console.error(ex.response.data)
                     }
                 }

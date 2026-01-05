@@ -7,7 +7,7 @@ const BASE_URL = "http://192.168.106.1:8000/"
 export const endpoints = {
     "room-groups": "/room-groups/",
     "room-types": "/room-types/",
-    'register': "/users/",
+    'register': "/users/register/",
     'login': "/users/login/",
     'current-user': "/users/current-user/"
 }
