@@ -90,8 +90,8 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'hoteldb',
         'USER': 'root',
-        'PASSWORD': 'tuannv0505',
-        # 'PASSWORD': 'root@123',
+        # 'PASSWORD': 'tuannv0505',
+        'PASSWORD': 'root@123',
         'HOST': ''
     }
 }
@@ -150,5 +150,5 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CLIENT_ID = "iC4R7nNaSrGI2kO61QzDxTHm8bqYjiYlCgnCdeS1"
-CLIENT_SECRET = "mwLZecAIUZhVmbDS6D2q38UFP8KP0oMSfJcUhk5a3m0ZuGec2wR7Fcl16RjECuT0NZAhDZVpDEK1N5OYillMWj2mfg6UzZL48mqCh9lhEuiZr2DGamX4lDytRAn8MYhB"
+CLIENT_ID = "Nu7UnYRWwaB3aLZE5CLTbNQVDDMXA9JU7WLNi04Y"
+CLIENT_SECRET = "64u1dLy4OEy6w6H6YVkJs2s07ABEjNKn8VjeBXvyGLFPqI27SO8J68iNmadS57KWfHCk4nmJmx47VJTs1nOmJkkIjW6mNJmQ8Ga7p01TYRHevCRskMqZkYnvNYlK1OEv"

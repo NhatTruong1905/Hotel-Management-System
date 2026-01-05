@@ -23,6 +23,12 @@ export default StyleSheet.create({
     marginText: {
         margin: 2
     },
+    marginTop: {
+        marginTop: 10
+    },
+    fontWeight: {
+        fontWeight: "bold"
+    },
     textBold: {
         fontWeight: "bold"
     },

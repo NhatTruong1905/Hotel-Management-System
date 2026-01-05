@@ -105,6 +105,7 @@ const Register = () => {
                         }
                     }
                 }
+
                 let res = await APIs.post(endpoints['register'], form, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
@@ -112,6 +113,7 @@ const Register = () => {
                 })
 
                 if (res.status === 201) {
+                    console.info(res.data)
                     nav.navigate('Đăng nhập')
                 } else {
                     setErrMsg("Đăng ký thất bại! Thử lại sau")
