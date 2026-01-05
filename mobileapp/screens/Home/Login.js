@@ -4,7 +4,8 @@ import { Button, HelperText, TextInput } from "react-native-paper"
 import APIs, { authAPIs, endpoints } from "../../utils/APIs"
 import { useContext, useState } from "react"
 import AsyncStorage from "@react-native-async-storage/async-storage"
-import { UserContext } from "../../utils/contexts/UserContext"
+import { HotelUserContext } from "../../utils/contexts/HotelUserContext"
+import { CLIENT_ID, CLIENT_SECRET } from '@env';
 
 const Login = () => {
     const info = [{
@@ -21,7 +22,7 @@ const Login = () => {
     const [user, setUser] = useState({})
     const [errMsg, setErrMsg] = useState()
     const [loading, setLoading] = useState(false);
-    const [, dispatch] = useContext(UserContext)
+    const [, dispatch] = useContext(HotelUserContext)
 
     const validate = () => {
         for (let i of info) {
@@ -46,32 +47,39 @@ const Login = () => {
     }
 
     const login = async () => {
-        console.log(user);
         if (validate() === true) {
             try {
                 setLoading(true)
-                console.info(user)
 
-                let res = await APIs.post(endpoints['login'], {
-                    "username": user.name,
-                    "password": user.password,
-                    // 'client_id': 'iC4R7nNaSrGI2kO61QzDxTHm8bqYjiYlCgnCdeS1',
-                    // 'client_secret': 'mwLZecAIUZhVmbDS6D2q38UFP8KP0oMSfJcUhk5a3m0ZuGec2wR7Fcl16RjECuT0NZAhDZVpDEK1N5OYillMWj2mfg6UzZL48mqCh9lhEuiZr2DGamX4lDytRAn8MYhB',
-                    'client_id': 'qgLsdlwhZGNlOb9NX5G2b95fAIS4ese43bDngiJ1',
-                    'client_secret': 'LYIlj9LFBVL88zTSefQbGWbTDrEZy8zQEuE03GpmUtCclOqFqk1GqxgMzZU402TRnj517IyTt32uuvMVWFQpjPJJcS2F4JFuSDpEQajDOkC68iVd7vlD1po6ihw1XdWi',
-                    'grant_type': 'password'
+                const form = new FormData();
+                form.append('username', user.username);
+                form.append('password', user.password);
+                form.append('client_id', CLIENT_ID);
+                form.append('client_secret', CLIENT_SECRET);
+                form.append('grant_type', 'password');
+
+                console.info(form)
+
+                let res = await APIs.post(endpoints['login'], form, {
+                    headers: {
+                        'Content-Type': 'multipart/form-data'
+                    }
                 })
-
                 console.info(res.data)
+                console.info(res.data.access_token)
+                console.info("===========TEST 1")
+
                 await AsyncStorage.setItem('token', res.data.access_token)
 
+
                 setTimeout(async () => {
-                    let userRes = await authAPIs(res.data.access_token).get(endpoints['current-user'])
-                    console.info(userRes.data)
+                    let user = await authAPIs(res.data.access_token).get(endpoints['current-user'])
+                    console.info("=========== TEST 2")
+                    console.info(user.data)
 
                     dispatch({
                         'type': 'login',
-                        'payload': userRes.data
+                        'payload': user.data
                     })
                 }, 500)
 
