@@ -59,8 +59,6 @@ REST_FRAMEWORK = {
     )
 }
 
-
-
 CORS_ALLOW_ALL_ORIGINS = True
 
 ROOT_URLCONF = 'hotelmanagementsystem.urls'
@@ -149,6 +147,3 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-CLIENT_ID = "Nu7UnYRWwaB3aLZE5CLTbNQVDDMXA9JU7WLNi04Y"
-CLIENT_SECRET = "64u1dLy4OEy6w6H6YVkJs2s07ABEjNKn8VjeBXvyGLFPqI27SO8J68iNmadS57KWfHCk4nmJmx47VJTs1nOmJkkIjW6mNJmQ8Ga7p01TYRHevCRskMqZkYnvNYlK1OEv"
