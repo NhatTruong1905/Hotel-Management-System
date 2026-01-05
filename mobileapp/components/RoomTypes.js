@@ -121,7 +121,7 @@ const RoomTypes = ({ roomGroupId }) => {
                     style={{ flex: 1 }}
                 />
 
-                <Icon source="arrow-expand-horizontal" size={20} />
+                <View style={{marginHorizontal: 2}} ><Icon source="arrow-expand-horizontal" size={20} /></View>
 
                 <TextInput
                     value={maxPrice}

@@ -1,7 +1,7 @@
 import Home from "./screens/Home/Home";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import Register from "./screens/Home/Register";
 import Login from "./screens/Home/Login";
+import Register from "./screens/Home/Register"
 import { NavigationContainer } from "@react-navigation/native";
 import { Icon } from "react-native-paper";
 import { HotelUserContext } from "./utils/contexts/HotelUserContext";
@@ -10,7 +10,17 @@ import HotelUserReducer from "./utils/reducers/HotelUserReducer";
 import { useContext, useEffect, useReducer } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { authAPIs, endpoints } from "./utils/APIs";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
+const Stack = createNativeStackNavigator();
+const AuthNavigator = () => {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen name="Login" component={Login} options={{title: "Đăng nhập"}} />
+      <Stack.Screen name="Register" component={Register} options={{title: "Đăng ký"}}/>
+    </Stack.Navigator>
+  );
+};
 
 const Tab = createBottomTabNavigator()
 const TabNavigator = () => {
@@ -34,6 +44,7 @@ const TabNavigator = () => {
     }
   }
 
+  // 2. Gọi hàm checkLogin khi App vừa chạy (useEffect chạy 1 lần duy nhất)
   useEffect(() => {
     checkLogin();
   }, []);
@@ -41,17 +52,20 @@ const TabNavigator = () => {
   return (
     <Tab.Navigator>
 
-      <Tab.Screen name="Home" component={Home} options={{ title: "Traveleka", tabBarIcon: () => <Icon source="home" size={30} /> }} />
+      <Tab.Screen name="Home" component={Home} options={{ title: "Trang chủ", tabBarIcon: () => <Icon source="home" size={30} /> }} />
       {user === null ? <>
-        <Tab.Screen name="Đăng nhập" component={Login} options={{ title: "Đăng nhập", tabBarIcon: () => <Icon source="login" size={30} /> }} />
-        <Tab.Screen name="Đăng ký" component={Register} options={{ title: "Đăng ký", tabBarIcon: () => <Icon source="account" size={30} /> }} />
-      </> : <>
-        <Tab.Screen name="Profile" component={User} options={{ title: "Profile", tabBarIcon: () => <Icon source="account" size={30} /> }} />
+        <Tab.Screen name="Auth" component={AuthNavigator} options={{ title: "Đăng nhập", headerShown: false , tabBarIcon: () => <Icon source="login" size={30} /> }} />
+      </> 
+      : 
+      <>
+        <Tab.Screen name="Profile" component={User} options={{ title: "Tài khoản", tabBarIcon: () => <Icon source="account" size={30} /> }} />
       </>}
 
     </Tab.Navigator>
   )
 }
+
+
 
 const App = () => {
   const [user, dispatch] = useReducer(HotelUserReducer, null)

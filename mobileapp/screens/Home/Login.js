@@ -1,11 +1,11 @@
 import { ScrollView, Text, View } from "react-native"
 import MyStyles from "../../styles/MyStyles"
-import { Button, HelperText, TextInput } from "react-native-paper"
+import { Button, Card, HelperText, TextInput } from "react-native-paper"
 import APIs, { authAPIs, endpoints } from "../../utils/APIs"
 import { useContext, useState } from "react"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { HotelUserContext } from "../../utils/contexts/HotelUserContext"
-import { CLIENT_ID, CLIENT_SECRET } from '@env';
+import { useNavigation } from "@react-navigation/native"
 
 const Login = () => {
     const info = [{
@@ -22,7 +22,8 @@ const Login = () => {
     const [user, setUser] = useState({})
     const [errMsg, setErrMsg] = useState()
     const [loading, setLoading] = useState(false);
-    const [, dispatch] = useContext(HotelUserContext)
+    const [, dispatch] = useContext(HotelUserContext);
+    const nav = useNavigation();
 
     fetch(``)
     
@@ -55,29 +56,20 @@ const Login = () => {
 
                 const form = new FormData();
                 form.append('username', user.username);
-                form.append('password', user.password); 
+                form.append('password', user.password);
 
-                console.info(form)
 
                 let res = await APIs.post(endpoints['login'], form, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
                     }
                 })
-                console.info(res.data)
-                console.info(res.data.access_token)
-                console.info("===========TEST 1")
-                if(res.data.error){
-                    setErrMsg("Username hoặc password sai! Vui lòng thử lại!")
-                }
 
                 await AsyncStorage.setItem('token', res.data.access_token)
 
 
                 setTimeout(async () => {
                     let user = await authAPIs(res.data.access_token).get(endpoints['current-user'])
-                    console.info("=========== TEST 2")
-                    console.info(user.data)
 
                     dispatch({
                         'type': 'login',
@@ -87,9 +79,11 @@ const Login = () => {
 
             } catch (ex) {
                 if (ex.response) {
-                    if (ex.response.status === 400) {
-                        setErrMsg("Đăng nhập thất bại")
-                        console.error(ex.response.data)
+                    if (ex.response.data.error) {
+                        setErrMsg("Username hoặc password sai! Vui lòng thử lại!")
+                    }
+                    else {
+                        setErrMsg("Đăng nhập thất bại");
                     }
                 }
             } finally {
@@ -99,25 +93,52 @@ const Login = () => {
     }
 
     return (
-        <View style={MyStyles.padding}>
-            <Text style={MyStyles.title}>ĐĂNG NHẬP</Text>
-            <ScrollView>
 
-                <HelperText type="error" visible={errMsg}>
-                    {errMsg}
-                </HelperText>
+        <View style={[MyStyles.container, { justifyContent: "center" }]}>
+            <ScrollView showsVerticalScrollIndicator={false}>
+                <Card style={{ margin: 16, padding: 16 }}>
+                    <Card.Content>
+                        <Text style={{ textAlign: "center", marginBottom: 20 }}>ĐĂNG NHẬP</Text>
 
-                {info.map(i => <TextInput key={i.field}
-                    style={MyStyles.margin}
-                    value={user[i.field]}
-                    onChangeText={t => setUser({ ...user, [i.field]: t })}
-                    label={i.title}
-                    secureTextEntry={i.secureTextEntry}
-                    right={<TextInput.Icon icon={i.icon} />}
-                />)}
+                        <HelperText type="error" visible={!!errMsg}>
+                            {errMsg}
+                        </HelperText>
 
-                <Button loading={loading} disabled={loading} icon="login" mode="contained" onPress={login}>Đăng nhập</Button>
+                        {info.map(i => (
+                            <TextInput
+                                key={i.field}
+                                mode="outlined"
+                                style={{ marginBottom: 12 }}
+                                value={user[i.field]}
+                                onChangeText={t =>
+                                    setUser({ ...user, [i.field]: t })
+                                }
+                                label={i.title}
+                                secureTextEntry={i.secureTextEntry}
+                                left={<TextInput.Icon icon={i.icon} />}
+                            />
+                        ))}
 
+                        <Button
+                            loading={loading}
+                            disabled={loading}
+                            icon="login"
+                            mode="contained"
+                            style={{ marginTop: 16, paddingVertical: 6 }}
+                            onPress={login}
+                        >
+                            Đăng nhập
+                        </Button>
+
+                        <Button
+                            mode="text"
+                            style={{ marginTop: 8 }}
+                            onPress={() => nav.navigate("Register")}
+                        >
+                            Chưa có tài khoản? Đăng ký
+                        </Button>
+                    </Card.Content>
+                </Card>
             </ScrollView>
         </View>
     )
