@@ -17,7 +17,6 @@ const User = () => {
     return (
         <View style={MyStyles.padding}>
             <Text style={MyStyles.title}>PROFILE</Text>
-
             <Button mode="contained-tonal" icon="account" onPress={logout}>Đăng xuất</Button>
         </View>
     )

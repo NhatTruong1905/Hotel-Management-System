@@ -233,7 +233,10 @@ class HotelManagementSystemAdminSite(admin.AdminSite):
     site_header = 'HỆ THỐNG QUẢN LÝ KHÁCH SẠN'
 
 
+
+
 admin_site = HotelManagementSystemAdminSite('hotelmanagement')
+
 
 # Register your models here.
 admin_site.register(Room, RoomAdmin)

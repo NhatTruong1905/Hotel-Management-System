@@ -50,6 +50,8 @@ const Login = () => {
         if (validate() === true) {
             try {
                 setLoading(true)
+                console.info(user)
+
                 let res = await APIs.post(endpoints['login'], {
                     "username": user.name,
                     "password": user.password,
