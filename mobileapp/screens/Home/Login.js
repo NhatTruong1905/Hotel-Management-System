@@ -51,14 +51,15 @@ const Login = () => {
                 setLoading(true)
                 console.info(user)
 
-                const formData = new FormData();
-                formData.append('username', user.username)
-                formData.append('password', user.password)
-                formData.append('client_id', 'iC4R7nNaSrGI2kO61QzDxTHm8bqYjiy1CgnCdeS1')
-                formData.append('client_secret', 'mwLZEcATU7hVmIhDS6D2q38UFP8KP0oMSfjCUhk5a3m07uGec2wR7F...')
-                formData.append('grant_type', 'password');
-
-                let res = await APIs.post(endpoints['login'],  formData )
+                let res = await APIs.post(endpoints['login'], {
+                    "username": user.name,
+                    "password": user.password,
+                    'client_id': 'iC4R7nNaSrGI2kO61QzDxTHm8bqYjiYlCgnCdeS1',
+                    'client_secret': 'mwLZecAIUZhVmbDS6D2q38UFP8KP0oMSfJcUhk5a3m0ZuGec2wR7Fcl16RjECuT0NZAhDZVpDEK1N5OYillMWj2mfg6UzZL48mqCh9lhEuiZr2DGamX4lDytRAn8MYhB',
+                    // 'client_id': 'qgLsdlwhZGNlOb9NX5G2b95fAIS4ese43bDngiJ1',
+                    // 'client_secret': 'LYIlj9LFBVL88zTSefQbGWbTDrEZy8zQEuE03GpmUtCclOqFqk1GqxgMzZU402TRnj517IyTt32uuvMVWFQpjPJJcS2F4JFuSDpEQajDOkC68iVd7vlD1po6ihw1XdWi',
+                    'grant_type': 'password'
+                })
 
                 console.info(res.data)
                 await AsyncStorage.setItem('token', res.data.access_token)
