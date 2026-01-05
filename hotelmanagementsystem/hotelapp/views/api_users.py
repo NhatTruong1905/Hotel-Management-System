@@ -9,7 +9,7 @@ from hotelapp.serializers import serializer_users
 import requests
 
 
-class UserView(viewsets.ViewSet, generics.CreateAPIView):
+class UserView(viewsets.ViewSet):
     queryset = User.objects.filter(is_active=True)
     serializer_class = serializer_users.UserSerializer
     parser_classes = (parsers.MultiPartParser,)
@@ -20,12 +20,16 @@ class UserView(viewsets.ViewSet, generics.CreateAPIView):
 
         return [permissions.AllowAny()]
 
-    @action(methods=['get'], url_path="current-user", detail=False)
-    def get_current_user(self, request):
-        return Response(serializer_users.UserSerializer(request.user).data, status=status.HTTP_200_OK)
+    @action(methods=['post'], url_path="register", detail=False)
+    def register_user(self, request):
+        serializer = self.serializer_class(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     @action(methods=['post'], url_path="login", detail=False)
-    def login_user(self, request, *args, **kwargs):
+    def login_user(self, request):
         username = request.data.get('username')
         password = request.data.get('password')
 
@@ -48,3 +52,7 @@ class UserView(viewsets.ViewSet, generics.CreateAPIView):
             return Response(tokenDataOath2.json(), status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+    @action(methods=['get'], url_path="current-user", detail=False)
+    def get_current_user(self, request):
+        return Response(serializer_users.UserSerializer(request.user).data, status=status.HTTP_200_OK)
