@@ -44,8 +44,8 @@ export default StyleSheet.create({
         color: "blue",
         alignSelf: "center"
     }, avatarCustomer: {
-        width: 100,
-        height: 100,
+        width: 80,
+        height: 80,
         borderRadius: 50
     },
     badge: {
