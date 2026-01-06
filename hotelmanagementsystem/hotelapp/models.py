@@ -125,6 +125,8 @@ class Invoice(models.Model):
     booking = models.ForeignKey("Booking", on_delete=models.SET_NULL, null=True)
     created_date = models.DateTimeField(auto_now_add=True)
 
+    objects = queryset_admins.RevenueQuerySet.as_manager()
+
 
 class Booking(models.Model):
     room = models.ManyToManyField(Room, through="BookingRoom")
@@ -156,4 +158,4 @@ class BookingRoom(models.Model):
     def __str__(self):
         return f"Phòng của {self.booking.customer}"
 
-    # objects = queryset_admins.RoomFullProportionQuerySet.as_manager()
+    objects = queryset_admins.RoomFullProportionQuerySet.as_manager()

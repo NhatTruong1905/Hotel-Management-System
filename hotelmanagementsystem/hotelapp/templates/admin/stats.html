@@ -1,6 +1,106 @@
 {% extends 'admin/base_site.html' %}
 {% block content %}
-    <h1>THỐNG KÊ VỀ HỆ THỐNG QUẢN LÝ KHÁCH SẠN</h1>
+    <h1><strong>THỐNG KÊ VỀ HỆ THỐNG QUẢN LÝ KHÁCH SẠN</strong></h1>
 
+    <div style="margin-bottom: 20px;">
+        <h3>Chi tiết số liệu:</h3>
+        <details>
+            <summary>Xem danh sách chi tiết</summary>
+            <div style="display: flex; gap: 50px;">
+                <ul>
+                    <strong>Theo Tháng:</strong>
+                    {% for r in room_full_propertion_of_month %}
+                        <li>Tháng {{ r.month }} - {{ r.proportion }}%</li>
+                    {% endfor %}
+                </ul>
+                <ul>
+                    <strong>Theo Quý:</strong>
+                    {% for r in room_full_propertion_of_quarter %}
+                        <li>Quý {{ r.quarter_num }}/{{ r.quarter }} - {{ r.proportion }}%</li>
+                    {% endfor %}
+                </ul>
+                <ul>
+                    <strong>Theo Năm:</strong>
+                    {% for r in room_full_propertion_of_year %}
+                        <li>Năm {{ r.year }} - {{ r.proportion }}%</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </details>
+    </div>
 
+    <hr>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px;">
+
+        <div style="flex: 1; min-width: 300px;">
+            <h3 style="text-align: center">Tỷ lệ lấp phòng theo Tháng</h3>
+            <canvas id="monthChart"></canvas>
+        </div>
+
+        <div style="flex: 1; min-width: 300px;">
+            <h3 style="text-align: center">Tỷ lệ lấp phòng theo Quý</h3>
+            <canvas id="quarterChart"></canvas>
+        </div>
+
+        <div style="flex: 1; min-width: 300px;">
+            <h3 style="text-align: center">Tỷ lệ lấp phòng theo Năm</h3>
+            <canvas id="yearChart"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        window.onload = function () {
+
+            let labelsMonth = [];
+            let dataMonth = [];
+            {% for r in room_full_propertion_of_month %}
+                labelsMonth.push('Tháng {{ r.month }}');
+                dataMonth.push({{ r.proportion }});
+            {% endfor %}
+
+            let labelsQuarter = [];
+            let dataQuarter = [];
+            {% for r in room_full_propertion_of_quarter %}
+                labelsQuarter.push('Quý {{ r.quarter_num }}/{{ r.quarter }}');
+                dataQuarter.push({{ r.proportion }});
+            {% endfor %}
+
+            let labelsYear = [];
+            let dataYear = [];
+            {% for r in room_full_propertion_of_year %}
+                labelsYear.push('Năm {{ r.year }}');
+                dataYear.push({{ r.proportion }});
+            {% endfor %}
+
+            function renderChart(canvasId, labels, data, labelText, colorInfo) {
+                const ctx = document.getElementById(canvasId);
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: labelText,
+                            data: data,
+                            borderWidth: 1,
+                            backgroundColor: colorInfo,
+                            borderColor: colorInfo.replace('0.2', '1'),
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: {beginAtZero: true, max: 100}
+                        }
+                    }
+                });
+            }
+
+            renderChart('monthChart', labelsMonth, dataMonth, '% Lấp phòng (Tháng)', 'rgba(54, 162, 235, 0.5)');
+
+            renderChart('quarterChart', labelsQuarter, dataQuarter, '% Lấp phòng (Quý)', 'rgba(75, 192, 192, 0.5)');
+
+            renderChart('yearChart', labelsYear, dataYear, '% Lấp phòng (Năm)', 'rgba(255, 99, 132, 0.5)');
+        }
+    </script>
 {% endblock %}
