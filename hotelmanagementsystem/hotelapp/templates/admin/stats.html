@@ -1,6 +1,269 @@
 {% extends 'admin/base_site.html' %}
+
 {% block content %}
-    <h1>THỐNG KÊ VỀ HỆ THỐNG QUẢN LÝ KHÁCH SẠN</h1>
+    <style>
+        .dashboard-wrap {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #fff;
+            padding: 20px;
+            color: #333;
+        }
 
+        h1.main-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
 
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #555;
+            margin: 40px 0 20px 0;
+            padding-left: 10px;
+            border-left: 4px solid #546e7a;
+        }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .chart-box {
+            min-height: 250px;
+        }
+
+        .chart-label {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .simple-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 15px;
+            background-color: #ffffff !important;
+        }
+
+        .simple-table tr {
+            background-color: #ffffff !important;
+            border: none;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .num-bold {
+            font-weight: 600;
+        }
+
+        @media (max-width: 1000px) {
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <div class="dashboard-wrap">
+        <h1 class="main-title">THỐNG KÊ HOẠT ĐỘNG KHÁCH SẠN</h1>
+
+        <div class="section-title">1. Tỷ Lệ Lấp Đầy Phòng (%)</div>
+
+        <div class="charts-row">
+            <div class="chart-box">
+                <div class="chart-label">Theo Tháng</div>
+                <canvas id="occMonthChart"></canvas>
+
+                <table class="simple-table">
+                    {% for r in room_full_propertion_of_month %}
+                        <tr>
+                            <td>{{ r.month|date:"m/Y" }}</td>
+                            <td class="text-right num-bold">{{ r.proportion }}%</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <div class="chart-box">
+                <div class="chart-label">Theo Quý</div>
+                <canvas id="occQuarterChart"></canvas>
+                <table class="simple-table">
+                    {% for r in room_full_propertion_of_quarter %}
+                        <tr>
+                            <td>Quý {{ r.quarter_num }}/{{ r.quarter|date:"y" }}</td>
+                            <td class="text-right num-bold">{{ r.proportion }}%</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <div class="chart-box">
+                <div class="chart-label">Theo Năm</div>
+                <canvas id="occYearChart"></canvas>
+                <table class="simple-table">
+                    {% for r in room_full_propertion_of_year %}
+                        <tr>
+                            <td>{{ r.year|date:"Y" }}</td>
+                            <td class="text-right num-bold">{{ r.proportion }}%</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+
+        <div class="section-title" style="border-color: #78909c;">2. Doanh Thu (VNĐ)</div>
+
+        <div class="charts-row">
+            <div class="chart-box">
+                <div class="chart-label">Doanh Thu Tháng</div>
+                <canvas id="revMonthChart"></canvas>
+                <table class="simple-table">
+                    {% for r in revenue_of_month %}
+                        <tr>
+                            <td>{{ r.month|date:"m/Y" }}</td>
+                            <td class="text-right num-bold">{{ r.total|floatformat:0 }} ₫</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <div class="chart-box">
+                <div class="chart-label">Doanh Thu Quý</div>
+                <canvas id="revQuarterChart"></canvas>
+                <table class="simple-table">
+                    {% for r in revenue_of_quarter %}
+                        <tr>
+                            <td>Quý {{ r.quarter_num }}/{{ r.quarter|date:"y" }}</td>
+                            <td class="text-right num-bold">{{ r.total|floatformat:0 }} ₫</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+            <div class="chart-box">
+                <div class="chart-label">Doanh Thu Năm</div>
+                <canvas id="revYearChart"></canvas>
+                <table class="simple-table">
+                    {% for r in revenue_of_year %}
+                        <tr>
+                            <td>{{ r.year|date:"Y" }}</td>
+                            <td class="text-right num-bold">{{ r.total|floatformat:0 }} ₫</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const mainColor = '#546e7a';
+
+            const commonOptions = {
+                responsive: true,
+                plugins: {
+                    legend: {display: false}
+                },
+                scales: {
+                    x: {
+                        grid: {display: false},
+                        ticks: {font: {size: 11}}
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: {color: '#f5f5f5'},
+                        ticks: {font: {size: 11}}
+                    }
+                },
+                layout: {padding: 0}
+            };
+
+            function drawChart(id, type, labels, data, isCurrency = false) {
+                const ctx = document.getElementById(id).getContext('2d');
+
+                let options = JSON.parse(JSON.stringify(commonOptions));
+                if (isCurrency) {
+                    options.scales.y.ticks.callback = function (value) {
+                        return (value / 1000000).toLocaleString() + ' Triệu';
+                    };
+                }
+
+                new Chart(ctx, {
+                    type: type,
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: data,
+                            backgroundColor: (type === 'line') ? 'transparent' : mainColor,
+                            borderColor: mainColor,
+                            borderWidth: 1.5,
+                            pointBackgroundColor: '#fff',
+                            pointRadius: 3,
+                            barPercentage: 0.6
+                        }]
+                    },
+                    options: options
+                });
+            }
+
+            let occMLabels = []
+            let occMData = []
+            let occQLabels = []
+            let occQData = []
+            let occYLabels = []
+            let occYData = []
+            let revMLabels = []
+            let revMData = []
+            let revQLabels = []
+            let revQData = []
+            let revYLabels = []
+            let revYData = []
+
+            {% for r in room_full_propertion_of_month %}
+                occMLabels.push('{{ r.month|date:"m/y" }}')
+                occMData.push({{ r.proportion }})
+            {% endfor %}
+            {% for r in room_full_propertion_of_quarter %}
+                occQLabels.push('Quý {{ r.quarter_num }} / {{ r.quarter|date:"y" }}')
+                occQData.push({{ r.proportion }})
+            {% endfor %}
+            {% for r in room_full_propertion_of_year %}
+                occYLabels.push('{{ r.year|date:"Y" }}')
+                occYData.push({{ r.proportion }})
+            {% endfor %}
+
+            {% for r in revenue_of_month %}
+                revMLabels.push('{{ r.month|date:"m/y" }}')
+                revMData.push({{ r.total }})
+            {% endfor %}
+            {% for r in revenue_of_quarter %}
+                revQLabels.push('Quý {{ r.quarter_num }}/{{ r.quarter|date:"y" }}')
+                revQData.push({{ r.total }})
+            {% endfor %}
+            {% for r in revenue_of_month %}
+                revYLabels.push('{{ r.year|date:"Y" }}')
+                revYData.push({{ r.total }})
+            {% endfor %}
+
+            drawChart('occMonthChart', 'bar', occMLabels, occMData);
+            drawChart('occQuarterChart', 'bar', occQLabels, occQData);
+            drawChart('occYearChart', 'bar', occYLabels, occYData);
+
+            drawChart('revMonthChart', 'bar', revMLabels, revMData, true);
+            drawChart('revQuarterChart', 'bar', revQLabels, revQData, true);
+            drawChart('revYearChart', 'bar', revYLabels, revYData, true);
+        });
+    </script>
 {% endblock %}

@@ -1,5 +1,4 @@
 from django.contrib import admin
-from django.db.models.aggregates import Count
 from django.template.response import TemplateResponse
 from django.urls import path
 from .models import *
@@ -234,15 +233,24 @@ class InvoiceAdmin(admin.ModelAdmin):
 class HotelManagementSystemAdminSite(admin.AdminSite):
     site_header = 'HỆ THỐNG QUẢN LÝ KHÁCH SẠN'
 
-    # def get_urls(self):
-    #     return [path('payment-stats/', self.stat_view)] + super().get_urls()
-    #
-    # def stat_view(self, request):
-    #     room_full_propertion_of_month = BookingRoom.objects.proportion_of_month()
-    #     room_full_propertion_of_year = BookingRoom.objects.proportion_of_year()
-    #     room_full_propertion_of_quarter = BookingRoom.objects.proportion_of_quarter()
-    #
-    #     return TemplateResponse(request, 'admin/stats.html')
+    def get_urls(self):
+        return [path('hotel-stats/', self.stats_view)] + super().get_urls()
+
+    def stats_view(self, request):
+        room_full_propertion_of_month = Booking.objects.proportion_of_month()
+        room_full_propertion_of_year = Booking.objects.proportion_of_year()
+        room_full_propertion_of_quarter = Booking.objects.proportion_of_quarter()
+        revenue_of_month = Invoice.objects.revenue_of_month()
+        revenue_of_year = Invoice.objects.revenue_of_year()
+        revenue_of_quarter = Invoice.objects.revenue_of_quarter()
+
+        return TemplateResponse(request, 'admin/stats.html',
+                                {"room_full_propertion_of_month": room_full_propertion_of_month,
+                                 "room_full_propertion_of_year": room_full_propertion_of_year,
+                                 "room_full_propertion_of_quarter": room_full_propertion_of_quarter,
+                                 "revenue_of_month": revenue_of_month,
+                                 "revenue_of_year": revenue_of_year,
+                                 "revenue_of_quarter": revenue_of_quarter, })
 
 
 admin_site = HotelManagementSystemAdminSite('hotelmanagement')
