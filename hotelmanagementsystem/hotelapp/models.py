@@ -92,7 +92,10 @@ class User(AbstractUser):
 
 
 class Customer(models.Model):
-    user = models.OneToOneField(User, on_delete=models.SET_NULL, null=True)
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    full_name = models.CharField(max_length=50, unique=True)
+    email = models.EmailField()
+    phone = models.CharField(max_length=15)
     special_request = models.TextField(null=True, blank=True)
 
     def __str__(self):
@@ -119,7 +122,7 @@ class Payment(models.Model):
 
 class Invoice(models.Model):
     total = models.FloatField()
-    payment = models.ForeignKey(Payment, on_delete=models.SET_NULL, null=True)
+    booking = models.ForeignKey("Booking", on_delete=models.SET_NULL, null=True)
     created_date = models.DateTimeField(auto_now_add=True)
 
 
