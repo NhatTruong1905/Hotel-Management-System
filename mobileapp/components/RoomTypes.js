@@ -5,6 +5,7 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 
 import MyStyles from "../styles/MyStyles";
 import APIs, { endpoints } from "../utils/APIs";
+import { useNavigation } from "@react-navigation/native";
 
 const RoomTypes = ({ roomGroupId }) => {
     const [rooms, setRooms] = useState([]);
@@ -15,6 +16,7 @@ const RoomTypes = ({ roomGroupId }) => {
     const [filterMinPrice, setFilterMinPrice] = useState("");
     const [filterMaxPrice, setFilterMaxPrice] = useState("");
     const [q, setQ] = useState("");
+    const nav = useNavigation();
 
     const loadRooms = async () => {
         if (page === 0) return;
@@ -73,6 +75,7 @@ const RoomTypes = ({ roomGroupId }) => {
 
     const renderItem = ({ item }) => (
         <List.Item
+            onPress={()  => {nav.navigate("Booking")}}
             style={MyStyles.padding}
             title={() => (
                 <Text style={[MyStyles.textBold, MyStyles.marginText]}>Loại phòng: {item.name}</Text>
