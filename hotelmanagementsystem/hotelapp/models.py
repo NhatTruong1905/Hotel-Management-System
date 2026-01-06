@@ -93,13 +93,13 @@ class User(AbstractUser):
 
 class Customer(models.Model):
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
-    full_name = models.CharField(max_length=50, unique=True)
-    email = models.EmailField()
-    phone = models.CharField(max_length=15)
+    full_name = models.CharField(max_length=50, unique=True, default="")
+    email = models.EmailField(default="")
+    phone = models.CharField(max_length=15, default="")
     special_request = models.TextField(null=True, blank=True)
 
     def __str__(self):
-        return f'{self.user.first_name} {self.user.last_name}'
+        return self.full_name
 
 
 class PaymentMethod(models.Model):
@@ -156,4 +156,4 @@ class BookingRoom(models.Model):
     def __str__(self):
         return f"Phòng của {self.booking.customer}"
 
-    objects = queryset_admins.RoomFullProportionQuerySet.as_manager()
+    # objects = queryset_admins.RoomFullProportionQuerySet.as_manager()

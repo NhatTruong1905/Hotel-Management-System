@@ -8,8 +8,8 @@ from django.utils.html import mark_safe
 
 class RoomAdmin(admin.ModelAdmin):
     list_display = ['name', 'type', 'status']
-    search_fields = ['name', 'status__status', 'type_detail__type']
-    list_filter = ['type__group']
+    search_fields = ['name', 'status', 'type']
+    list_filter = ['type__group__name']
     readonly_fields = ['image_room']
 
     def image_room(self, room):
@@ -104,8 +104,8 @@ class UserAdmin(admin.ModelAdmin):
 
 
 class CustomerAdmin(admin.ModelAdmin):
-    list_display = ['user__first_name', 'user__last_name', 'user__phone', 'user__address', 'special_request']
-    search_fields = ['user__phone']
+    list_display = ['full_name', 'phone', 'email', 'special_request']
+    search_fields = ['full_name', 'phone']
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == "user":
@@ -208,8 +208,8 @@ class BookingAdmin(admin.ModelAdmin):
 
         for object in bookingform:
             if isinstance(object, BookingRoom):
-                if not object.price_room and object.room and object.room.group:
-                    object.price_room = object.room.group.price
+                if not object.price_room and object.room and object.room.type:
+                    object.price_room = object.room.type.price
             if isinstance(object, BookingService):
                 if not object.price_service and object.service:
                     object.price_service = object.service.price
@@ -228,21 +228,21 @@ class PaymentAdmin(admin.ModelAdmin):
 
 
 class InvoiceAdmin(admin.ModelAdmin):
-    list_display = ['payment__booking', 'total', 'created_date']
+    list_display = ['total', 'created_date', 'booking']
 
 
 class HotelManagementSystemAdminSite(admin.AdminSite):
     site_header = 'HỆ THỐNG QUẢN LÝ KHÁCH SẠN'
 
-    def get_urls(self):
-        return [path('payment-stats/', self.stat_view)] + super().get_urls()
-
-    def stat_view(self, request):
-        room_full_propertion_of_month = BookingRoom.objects.proportion_of_month()
-        room_full_propertion_of_year = BookingRoom.objects.proportion_of_year()
-        room_full_propertion_of_quarter = BookingRoom.objects.proportion_of_quarter()
-
-        return TemplateResponse(request, 'admin/stats.html')
+    # def get_urls(self):
+    #     return [path('payment-stats/', self.stat_view)] + super().get_urls()
+    #
+    # def stat_view(self, request):
+    #     room_full_propertion_of_month = BookingRoom.objects.proportion_of_month()
+    #     room_full_propertion_of_year = BookingRoom.objects.proportion_of_year()
+    #     room_full_propertion_of_quarter = BookingRoom.objects.proportion_of_quarter()
+    #
+    #     return TemplateResponse(request, 'admin/stats.html')
 
 
 admin_site = HotelManagementSystemAdminSite('hotelmanagement')
