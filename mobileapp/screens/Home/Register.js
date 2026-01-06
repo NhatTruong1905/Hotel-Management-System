@@ -1,7 +1,6 @@
 import { Image, ScrollView, Text, View } from "react-native"
 import MyStyles from "../../styles/MyStyles"
-import { Button, HelperText, TextInput } from "react-native-paper"
-import { TouchableOpacity } from "react-native"
+import { Button, Card, HelperText, IconButton, TextInput } from "react-native-paper"
 import * as ImagePicker from 'expo-image-picker';
 import { useState } from "react";
 import APIs, { endpoints } from "../../utils/APIs";
@@ -33,6 +32,10 @@ const Register = () => {
     }, {
         title: "Số điện thoại",
         field: "phone",
+        icon: "text"
+    }, {
+        title: "Email",
+        field: "email",
         icon: "text"
     }, {
         title: "Địa chỉ",
@@ -70,10 +73,24 @@ const Register = () => {
             setErrMsg("Mật khẩu không khớp")
             return false
         }
-
         const phoneIndex = /^[0-9]+$/;
         if (!phoneIndex.test(user.phone) || user.phone.length < 10) {
             setErrMsg("Số điện thoại không hợp lệ");
+            return false;
+        }
+
+        // Source - https://stackoverflow.com/a
+        // Posted by John Rutherford, modified by community. See post 'Timeline' for change history
+        // Retrieved 2026-01-06, License - CC BY-SA 4.0
+        const validateEmail = (email) => {
+            return String(email)
+                .toLowerCase()
+                .match(
+                /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+                );
+        };
+        if (!validateEmail(user.email)) {
+            setErrMsg("Email không hợp lệ");
             return false;
         }
 
@@ -105,7 +122,6 @@ const Register = () => {
                         }
                     }
                 }
-
                 let res = await APIs.post(endpoints['register'], form, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
@@ -113,8 +129,7 @@ const Register = () => {
                 })
 
                 if (res.status === 201) {
-                    console.info(res.data)
-                    nav.navigate('Đăng nhập')
+                    nav.navigate('Login')
                 } else {
                     setErrMsg("Đăng ký thất bại! Thử lại sau")
                 }
@@ -142,31 +157,57 @@ const Register = () => {
     }
 
     return (
-        <View style={MyStyles.padding}>
-            <Text style={MyStyles.title}>ĐĂNG KÝ</Text>
-            <ScrollView>
+        <View style={[MyStyles.container, { justifyContent: "center" }]}>
+            <ScrollView showsVerticalScrollIndicator={false}>
+                <Card style={{ margin: 16, padding: 16 }}>
+                    <Card.Content>
 
-                <HelperText type="error" visible={errMsg}>
-                    {errMsg}
-                </HelperText>
+                        <Text variant="headlineMedium" style={{ textAlign: "center", marginBottom: 20 }}>ĐĂNG KÝ</Text>
 
-                {info.map(i => <TextInput key={i.field}
-                    style={MyStyles.margin}
-                    value={user[i.field]}
-                    onChangeText={t => setUser({ ...user, [i.field]: t })}
-                    label={i.title}
-                    secureTextEntry={i.secureTextEntry}
-                    right={<TextInput.Icon icon={i.icon} />}
-                />)}
+                        <HelperText type="error" visible={!!errMsg}>
+                            {errMsg}
+                        </HelperText>
 
-                <TouchableOpacity style={MyStyles.margin} onPress={pickImage}>
-                    <Text>Chọn ảnh đại diện...</Text>
-                </TouchableOpacity>
+                        {info.map(i => (
+                            <TextInput
+                                key={i.field}
+                                mode="outlined"
+                                style={{ marginBottom: 12 }}
+                                value={user[i.field]}
+                                onChangeText={t =>
+                                    setUser({ ...user, [i.field]: t })
+                                }
+                                label={i.title}
+                                secureTextEntry={i.secureTextEntry}
+                                left={<TextInput.Icon icon={i.icon} />}
+                            />
+                        ))}
 
-                {user.avatar && <Image source={{ uri: user.avatar.uri }} width={100} style={[MyStyles.avatarCustomer, MyStyles.margin]} />}
+                        <View style={{ alignItems: "center", marginVertical: 16 }}>
+                            {user.avatar ? (
+                                <Image source={{ uri: user.avatar.uri }}style={[MyStyles.avatarCustomer,{ marginBottom: 8 }]}/>
+                            ) 
+                            : 
+                            (
+                                <IconButton icon="account-circle" size={80} onPress={pickImage}/>
+                            )}
 
-                <Button loading={loading} disabled={loading} icon="account" mode="contained" onPress={register}>Đăng ký</Button>
+                            <Button mode="outlined" icon="image" onPress={pickImage}>Chọn ảnh đại diện</Button>
+                        </View>
 
+                        <Button
+                            loading={loading}
+                            disabled={loading}
+                            icon="account-plus"
+                            mode="contained"
+                            style={{ marginTop: 8, paddingVertical: 6 }}
+                            onPress={register}
+                        >
+                            Đăng ký
+                        </Button>
+
+                    </Card.Content>
+                </Card>
             </ScrollView>
         </View>
     )

@@ -37,7 +37,7 @@ class UserView(viewsets.ViewSet):
             return Response({'error': 'Vui lòng nhập username hoặc password chính xác'},
                             status=status.HTTP_400_BAD_REQUEST)
 
-        urlOauth2 = request.build_absolute_uri('/o/token/')
+        url_oauth2 = request.build_absolute_uri('/o/token/')
 
         data = {
             'username': username,
@@ -48,8 +48,8 @@ class UserView(viewsets.ViewSet):
         }
 
         try:
-            tokenDataOath2 = requests.post(urlOauth2, data=data)
-            return Response(tokenDataOath2.json(), status=status.HTTP_200_OK)
+            token_data_oauth2 = requests.post(url_oauth2, data=data)
+            return Response(token_data_oauth2.json(), status=token_data_oauth2.status_code)
         except Exception as e:
             return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
