@@ -152,12 +152,12 @@ class BookingServiceInline(admin.StackedInline):
 
 class BookingRoomInline(admin.StackedInline):
     model = BookingRoom
-    fields = ['room', 'check_in', 'check_out']
+    fields = ['room']
     extra = 0
 
 
 class BookingAdmin(admin.ModelAdmin):
-    list_display = ['customer', 'adults', 'children', 'status']
+    list_display = ['customer', 'adults', 'children', 'status', 'check_in', 'check_out']
     search_fields = ['status__status', 'customer__user__last_name']
     inlines = [BookingRoomInline, BookingServiceInline, ]
 

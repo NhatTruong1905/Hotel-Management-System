@@ -133,6 +133,8 @@ class Booking(models.Model):
     status = models.ForeignKey(StatusBooking, on_delete=models.SET_NULL, null=True)
     adults = models.IntegerField()
     children = models.IntegerField()
+    check_in = models.DateField()
+    check_out = models.DateField()
 
     def __str__(self):
         return f"Khách hàng {self.customer}"
@@ -149,8 +151,6 @@ class BookingRoom(models.Model):
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True)
     room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True, related_name='room')
     price_room = models.FloatField(blank=True, null=True)
-    check_in = models.DateField()
-    check_out = models.DateField()
     created_date = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
