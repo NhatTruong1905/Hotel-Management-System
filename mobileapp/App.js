@@ -46,7 +46,7 @@ const TabNavigator = () => {
     }
   }
 
-  // 2. Gọi hàm checkLogin khi App vừa chạy (useEffect chạy 1 lần duy nhất)
+
   useEffect(() => {
     checkLogin();
   }, []);

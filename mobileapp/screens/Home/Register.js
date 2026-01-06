@@ -79,9 +79,6 @@ const Register = () => {
             return false;
         }
 
-        // Source - https://stackoverflow.com/a
-        // Posted by John Rutherford, modified by community. See post 'Timeline' for change history
-        // Retrieved 2026-01-06, License - CC BY-SA 4.0
         const validateEmail = (email) => {
             return String(email)
                 .toLowerCase()
