@@ -1,5 +1,7 @@
 from django.contrib import admin
-
+from django.db.models.aggregates import Count
+from django.template.response import TemplateResponse
+from django.urls import path
 from .models import *
 from django.utils.html import mark_safe
 
@@ -232,11 +234,18 @@ class InvoiceAdmin(admin.ModelAdmin):
 class HotelManagementSystemAdminSite(admin.AdminSite):
     site_header = 'HỆ THỐNG QUẢN LÝ KHÁCH SẠN'
 
+    def get_urls(self):
+        return [path('payment-stats/', self.stat_view)] + super().get_urls()
 
+    def stat_view(self, request):
+        room_full_propertion_of_month = BookingRoom.objects.proportion_of_month()
+        room_full_propertion_of_year = BookingRoom.objects.proportion_of_year()
+        room_full_propertion_of_quarter = BookingRoom.objects.proportion_of_quarter()
+
+        return TemplateResponse(request, 'admin/stats.html')
 
 
 admin_site = HotelManagementSystemAdminSite('hotelmanagement')
-
 
 # Register your models here.
 admin_site.register(Room, RoomAdmin)

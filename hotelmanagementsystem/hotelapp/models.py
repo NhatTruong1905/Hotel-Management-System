@@ -1,7 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from cloudinary.models import CloudinaryField
 from django.db import models
-from hotelapp.querysets import queryset_rooms
+from hotelapp.querysets import queryset_rooms, queryset_admins
 
 
 class Role(models.Model):
@@ -144,7 +144,7 @@ class BookingService(models.Model):
 
 class BookingRoom(models.Model):
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True)
-    room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True, related_name='booking_rooms')
+    room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True, related_name='room')
     price_room = models.FloatField(blank=True, null=True)
     check_in = models.DateField()
     check_out = models.DateField()
@@ -152,3 +152,5 @@ class BookingRoom(models.Model):
 
     def __str__(self):
         return f"Phòng của {self.booking.customer}"
+
+    objects = queryset_admins.RoomFullProportionQuerySet.as_manager()
