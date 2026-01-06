@@ -11,8 +11,10 @@ import { useContext, useEffect, useReducer } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { authAPIs, endpoints } from "./utils/APIs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import Booking from "./screens/Home/Booking";
 
 const Stack = createNativeStackNavigator();
+const MainStack = createNativeStackNavigator();
 const AuthNavigator = () => {
   return (
     <Stack.Navigator>
@@ -66,14 +68,16 @@ const TabNavigator = () => {
 }
 
 
-
 const App = () => {
-  const [user, dispatch] = useReducer(HotelUserReducer, null)
+    const [user, dispatch] = useReducer(HotelUserReducer, null)
 
   return (
     <HotelUserContext.Provider value={[user, dispatch]}>
       <NavigationContainer>
-        <TabNavigator />
+        <MainStack.Navigator>
+          <MainStack.Screen name="MainTabs" component={TabNavigator} options={{ headerShown: false }} />
+          <MainStack.Screen name="Booking" component={Booking} options={{ headerShown: true, title: "Đặt phòng" }} />
+        </MainStack.Navigator>
       </NavigationContainer>
     </HotelUserContext.Provider>
   )
