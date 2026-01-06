@@ -138,6 +138,8 @@ class Booking(models.Model):
     check_in = models.DateField()
     check_out = models.DateField()
 
+    objects = queryset_admins.RoomFullProportionQuerySet.as_manager()
+
     def __str__(self):
         return f"Khách hàng {self.customer}"
 
@@ -157,5 +159,3 @@ class BookingRoom(models.Model):
 
     def __str__(self):
         return f"Phòng của {self.booking.customer}"
-
-    objects = queryset_admins.RoomFullProportionQuerySet.as_manager()
