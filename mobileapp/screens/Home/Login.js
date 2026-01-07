@@ -1,4 +1,4 @@
-import { ScrollView, Text, View } from "react-native"
+import { ScrollView, Text, TouchableOpacity, View } from "react-native"
 import MyStyles from "../../styles/MyStyles"
 import { Button, Card, HelperText, TextInput } from "react-native-paper"
 import APIs, { authAPIs, endpoints } from "../../utils/APIs"
@@ -11,11 +11,11 @@ const Login = () => {
     const info = [{
         title: "Tên đăng nhập",
         field: "username",
-        icon: "text"
+        icon: "account-outline"
     }, {
         title: "Mật khẩu",
         field: "password",
-        icon: "eye",
+        icon: "lock-outline",
         secureTextEntry: true
     }]
 
@@ -80,6 +80,7 @@ const Login = () => {
             } catch (ex) {
                 if (ex.response) {
                     if (ex.response.data.error) {
+                        console.log(ex.response.data.error);
                         setErrMsg("Username hoặc password sai! Vui lòng thử lại!")
                     }
                     else {
@@ -96,7 +97,7 @@ const Login = () => {
 
         <View style={[MyStyles.container, { justifyContent: "center" }]}>
             <ScrollView showsVerticalScrollIndicator={false}>
-                <Card style={{ margin: 16, padding: 16 }}>
+                <Card style={{ margin: 16, padding: 16, backgroundColor: "#f8f8f8ff" }}>
                     <Card.Content>
                         <Text style={{ textAlign: "center", marginBottom: 20 }}>ĐĂNG NHẬP</Text>
 
@@ -124,19 +125,16 @@ const Login = () => {
                             disabled={loading}
                             icon="login"
                             mode="contained"
-                            style={{ marginTop: 16, paddingVertical: 6 }}
+                            style={{ marginTop: 16, paddingVertical: 6, backgroundColor: "#1976D2" }}
                             onPress={login}
                         >
                             Đăng nhập
                         </Button>
 
-                        <Button
-                            mode="text"
-                            style={{ marginTop: 8 }}
-                            onPress={() => nav.navigate("Register")}
-                        >
-                            Chưa có tài khoản? Đăng ký
-                        </Button>
+                        <View style={[MyStyles.row, MyStyles.marginTop, MyStyles.justifyContent]}>
+                            <Text style={{ color: "" }} >Chưa có tài khoản?</Text>
+                            <TouchableOpacity onPress={() => nav.navigate("Register")} ><Text style={{color: "#1976D2"}} > Đăng ký</Text></TouchableOpacity>
+                        </View>
                     </Card.Content>
                 </Card>
             </ScrollView>

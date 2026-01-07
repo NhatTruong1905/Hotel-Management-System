@@ -75,7 +75,7 @@ const RoomTypes = ({ roomGroupId }) => {
 
     const renderItem = ({ item }) => (
         <List.Item
-            onPress={()  => {nav.navigate("Booking")}}
+            onPress={()  => {nav.navigate("Booking", {typeId: item.id, price: item.price})}}
             style={MyStyles.padding}
             title={() => (
                 <Text style={[MyStyles.textBold, MyStyles.marginText]}>Loại phòng: {item.name}</Text>
@@ -112,7 +112,7 @@ const RoomTypes = ({ roomGroupId }) => {
                 placeholder="Tìm phòng..." 
                 value={q} 
                 onChangeText={setQ} 
-                style={{ margin: 10, marginBottom: 0 }}
+                style={{ margin: 10, marginBottom: 0, backgroundColor: "#e0e0e0" }}
             />
             <View style={[MyStyles.row, MyStyles.padding, MyStyles.alignItems]}>
                 <TextInput
@@ -121,7 +121,7 @@ const RoomTypes = ({ roomGroupId }) => {
                     mode="outlined"
                     placeholder="VNĐ"
                     keyboardType="numeric"
-                    style={{ flex: 1 }}
+                    style={{ flex: 1, backgroundColor: "#e0e0e0" }}
                 />
 
                 <View style={{marginHorizontal: 2}} ><Icon source="arrow-expand-horizontal" size={20} /></View>
@@ -132,7 +132,7 @@ const RoomTypes = ({ roomGroupId }) => {
                     mode="outlined"
                     placeholder="VNĐ"
                     keyboardType="numeric"
-                    style={{ flex: 1 }}
+                    style={{ flex: 1, backgroundColor: "#e0e0e0" }}
                 />
 
                 <IconButton

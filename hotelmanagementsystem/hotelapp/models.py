@@ -45,7 +45,7 @@ class RoomType(models.Model):
     description = models.TextField(null=True, blank=True)
     capacity = models.IntegerField(default=2)
     number_of_beds = models.IntegerField(default=1)
-    group = models.ForeignKey(RoomGroup, on_delete=models.CASCADE, null=True, related_name='types')
+    group = models.ForeignKey(RoomGroup, on_delete=models.SET_NULL, null=True, related_name='types')
     image = CloudinaryField(
         default="https://res.cloudinary.com/dt1pa28g2/image/upload/v1767291496/image-room_hyezps.jpg")
 
@@ -57,8 +57,8 @@ class RoomType(models.Model):
 
 class Room(models.Model):
     name = models.CharField(max_length=50, unique=True)
-    type = models.ForeignKey(RoomType, on_delete=models.SET_NULL, null=True, related_name='rooms')
-    status = models.ForeignKey(StatusRoom, on_delete=models.SET_NULL, null=True)
+    type = models.ForeignKey(RoomType, on_delete=models.PROTECT, null=True, related_name='rooms')
+    status = models.ForeignKey(StatusRoom, on_delete=models.PROTECT, null=True)
     image = CloudinaryField(
         default="https://res.cloudinary.com/dt1pa28g2/image/upload/v1767291496/image-room_hyezps.jpg")
     description = models.TextField(null=True, blank=True)
@@ -83,7 +83,7 @@ class Service(models.Model):
 class User(AbstractUser):
     avatar = CloudinaryField(
         default='https://res.cloudinary.com/dt1pa28g2/image/upload/v1767275818/avatar-django_ayq31s.jpg')
-    role = models.ForeignKey(Role, on_delete=models.SET_NULL, null=True)
+    role = models.ForeignKey(Role, on_delete=models.PROTECT, null=True)
     phone = models.CharField(max_length=15)
     address = models.TextField(null=False)
 
@@ -113,7 +113,7 @@ class PaymentMethod(models.Model):
 class Payment(models.Model):
     type = models.ForeignKey(PaymentMethod, on_delete=models.SET_NULL, null=True)
     created_date = models.DateTimeField(auto_now_add=True)
-    booking = models.OneToOneField("Booking", on_delete=models.SET_NULL, null=True)
+    booking = models.OneToOneField("Booking", on_delete=models.PROTECT, null=True)
     status = models.ForeignKey(StatusPayment, on_delete=models.SET_NULL, null=True)
 
     def __str__(self):
@@ -122,7 +122,7 @@ class Payment(models.Model):
 
 class Invoice(models.Model):
     total = models.FloatField()
-    booking = models.ForeignKey("Booking", on_delete=models.SET_NULL, null=True)
+    booking = models.ForeignKey("Booking", on_delete=models.PROTECT, null=True)
     created_date = models.DateTimeField(auto_now_add=True)
 
     objects = queryset_admins.RevenueQuerySet.as_manager()
@@ -153,7 +153,7 @@ class BookingService(models.Model):
 
 class BookingRoom(models.Model):
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True)
-    room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True, related_name='room')
+    room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True, related_name='booking_room')
     price_room = models.FloatField(blank=True, null=True)
     created_date = models.DateTimeField(auto_now_add=True)
 

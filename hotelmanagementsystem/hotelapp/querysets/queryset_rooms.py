@@ -1,5 +1,9 @@
+from collections import defaultdict
+
 from django.db import models
 from django.db.models import Q
+from datetime import date, timedelta
+
 
 class RoomQuerySet(models.QuerySet):
     def available(self):
@@ -7,6 +11,44 @@ class RoomQuerySet(models.QuerySet):
 
     def filter_by_content(self, q):
         return self.filter(Q(type__name__icontains=q) | Q(description__icontains=q))
+
+    def filter_by_date(self, check_in, check_out):
+        return self.exclude(
+            booking_room__booking__check_in__lt=check_out,
+            booking_room__booking__check_out__gt=check_in
+        )
+
+    def filter_room_busy(self):
+        rooms = self.filter(
+            booking_room__booking__check_out__gt=date.today()
+        ).values(
+            "booking_room__room_id",
+            "booking_room__room__type_id",
+            "booking_room__booking__check_in",
+            "booking_room__booking__check_out"
+        )
+
+        if not rooms:
+            return []
+
+        room_busy_by_date = defaultdict(set)
+
+        for room in rooms:
+            current_date = room["booking_room__booking__check_in"]
+            check_out = room["booking_room__booking__check_out"]
+            room_id = room["booking_room__room_id"]
+
+            while current_date < check_out:
+                room_busy_by_date[current_date].add(room_id)
+                current_date += timedelta(days=1)
+
+        from hotelapp.models import Room
+        total_rooms = Room.objects.filter(type_id=rooms[0]["booking_room__room__type_id"]).count()
+
+        full_booked_date = [day for day, rooms in room_busy_by_date.items()if len(rooms) == total_rooms]
+
+        return full_booked_date
+
 
 class RoomTypeQuerySet(models.QuerySet):
     def filter_by_content(self, q):
