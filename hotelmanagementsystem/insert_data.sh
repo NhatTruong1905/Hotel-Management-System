@@ -22,6 +22,24 @@ for s in ['Chưa thanh toán', 'Đã thanh toán']:
 for m in ['Tiền mặt', 'Chuyển khoản', 'Ví điện tử']:
     PaymentMethod.objects.get_or_create(name=m)
 
+services = [
+    ('Spa & Massage', 400000),
+    ('Đón sân bay', 300000),
+    ('Giặt ủi quần áo', 50000),
+    ('Bữa sáng buffet', 180000),
+    ('Dịch vụ phòng 24/7', 100000),
+    ('Tour tham quan thành phố', 800000),
+    ('Wifi cao tốc', 50000),
+    ('Hỗ trợ đặt vé máy bay', 150000),
+    ('Dọn phòng hằng ngày', 100000),
+    ('Cho thuê phòng họp', 500000),
+    ('Dịch vụ minibar', 150000),
+    ('Hướng dẫn viên du lịch', 500000),
+]
+
+for s_name, s_price in services:
+    Service.objects.get_or_create(name=s_name, defaults={'price': s_price, 'active': True})
+
 st_empty, _ = StatusRoom.objects.get_or_create(status='Có thể sử dụng')
 rg_thuong, _ = RoomGroup.objects.get_or_create(name='Thường')
 rg_vip, _ = RoomGroup.objects.get_or_create(name='Vip')

@@ -10,38 +10,47 @@ const Register = () => {
     const info = [{
         title: "Tên",
         field: "first_name",
-        icon: "text"
+        icon: "account-outline",
+        keyboardType: "default"
     }, {
         title: "Họ",
         field: "last_name",
-        icon: "text"
+        icon: "account-child-outline",
+        keyboardType: "default"
     }, {
         title: "Tên đăng nhập",
         field: "username",
-        icon: "text"
+        icon: "at",
+        keyboardType: "default",
     }, {
         title: "Mật khẩu",
         field: "password",
-        icon: "eye",
-        secureTextEntry: true
+        icon: "lock-outline",
+        secureTextEntry: true,
+        keyboardType: "default"
     }, {
         title: "Xác nhận mật khẩu",
         field: "confirm",
-        icon: "eye",
-        secureTextEntry: true
+        icon: "lock-check-outline",
+        secureTextEntry: true,
+        keyboardType: "default"
     }, {
         title: "Số điện thoại",
         field: "phone",
-        icon: "text"
+        icon: "phone-outline",
+        keyboardType: "phone-pad"
     }, {
         title: "Email",
         field: "email",
-        icon: "text"
+        icon: "email-outline",
+        keyboardType: "email-address",
+        autoCapitalize: "none"
     }, {
         title: "Địa chỉ",
         field: "address",
-        icon: "text"
-    }]
+        icon: "map-marker-outline",
+        keyboardType: "default"
+    }];
 
     const [user, setUser] = useState({})
     const [errMsg, setErrMsg] = useState()
@@ -73,20 +82,19 @@ const Register = () => {
             setErrMsg("Mật khẩu không khớp")
             return false
         }
-        const phoneIndex = /^[0-9]+$/;
-        if (!phoneIndex.test(user.phone) || user.phone.length < 10) {
+
+        const isPhoneValid = () => {
+            return /^(01|02|03|04|05|06|07|08|09)\d{8}$/.test(customer.phone);
+        }
+        if (!isPhoneValid(user.phone)) {
             setErrMsg("Số điện thoại không hợp lệ");
             return false;
         }
 
-        const validateEmail = (email) => {
-            return String(email)
-                .toLowerCase()
-                .match(
-                /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-                );
+        const isEmailValid = () => {
+            return /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(customer.email.toLowerCase());
         };
-        if (!validateEmail(user.email)) {
+        if (!isEmailValid(user.email)) {
             setErrMsg("Email không hợp lệ");
             return false;
         }
@@ -154,9 +162,9 @@ const Register = () => {
     }
 
     return (
-        <View style={[MyStyles.container, { justifyContent: "center" }]}>
+        <View style={[MyStyles.container, MyStyles.justifyContent]}>
             <ScrollView showsVerticalScrollIndicator={false}>
-                <Card style={{ margin: 16, padding: 16 }}>
+                <Card style={{ margin: 16, padding: 16, backgroundColor: "#f8f8f8ff" }}>
                     <Card.Content>
 
                         <Text variant="headlineMedium" style={{ textAlign: "center", marginBottom: 20 }}>ĐĂNG KÝ</Text>
@@ -177,6 +185,7 @@ const Register = () => {
                                 label={i.title}
                                 secureTextEntry={i.secureTextEntry}
                                 left={<TextInput.Icon icon={i.icon} />}
+                                keyboardType={i.keyboardType}
                             />
                         ))}
 
@@ -189,7 +198,7 @@ const Register = () => {
                                 <IconButton icon="account-circle" size={80} onPress={pickImage}/>
                             )}
 
-                            <Button mode="outlined" icon="image" onPress={pickImage}>Chọn ảnh đại diện</Button>
+                            <Button textColor="#1976D2" mode="outlined" icon="image" onPress={pickImage}>Chọn ảnh đại diện</Button>
                         </View>
 
                         <Button
@@ -197,7 +206,7 @@ const Register = () => {
                             disabled={loading}
                             icon="account-plus"
                             mode="contained"
-                            style={{ marginTop: 8, paddingVertical: 6 }}
+                            style={{ marginTop: 8, paddingVertical: 6, backgroundColor: "#1976D2" }}
                             onPress={register}
                         >
                             Đăng ký

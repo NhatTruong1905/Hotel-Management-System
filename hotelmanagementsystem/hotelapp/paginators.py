@@ -4,4 +4,4 @@ class ItemPaginator(pagination.PageNumberPagination):
     page_size = 5
 
 class ServicePaginator(pagination.PageNumberPagination):
-    page_size = 3
+    page_size = 4

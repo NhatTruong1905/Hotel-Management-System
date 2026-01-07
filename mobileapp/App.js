@@ -1,7 +1,7 @@
 import Home from "./screens/Home/Home";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Login from "./screens/Home/Login";
-import Register from "./screens/Home/Register"
+import Register from "./screens/Home/Register";
 import { NavigationContainer } from "@react-navigation/native";
 import { Icon } from "react-native-paper";
 import { HotelUserContext } from "./utils/contexts/HotelUserContext";
@@ -11,41 +11,47 @@ import { useContext, useEffect, useReducer } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { authAPIs, endpoints } from "./utils/APIs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import Booking from "./screens/Home/Booking";
+import Booking from "./screens/Home/Booking/Booking";
 
 const Stack = createNativeStackNavigator();
 const MainStack = createNativeStackNavigator();
 const AuthNavigator = () => {
   return (
     <Stack.Navigator>
-      <Stack.Screen name="Login" component={Login} options={{title: "Đăng nhập"}} />
-      <Stack.Screen name="Register" component={Register} options={{title: "Đăng ký"}}/>
+      <Stack.Screen
+        name="Login"
+        component={Login}
+        options={{ title: "Đăng nhập" }}
+      />
+      <Stack.Screen
+        name="Register"
+        component={Register}
+        options={{ title: "Đăng ký" }}
+      />
     </Stack.Navigator>
   );
 };
 
-const Tab = createBottomTabNavigator()
+const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
-  const [user, dispatch] = useContext(HotelUserContext)
+  const [user, dispatch] = useContext(HotelUserContext);
 
   const checkLogin = async () => {
     try {
-
-      let token = await AsyncStorage.getItem('token');
+      let token = await AsyncStorage.getItem("token");
 
       if (token !== null) {
-        let res = await authAPIs(token).get(endpoints['current-user']);
+        let res = await authAPIs(token).get(endpoints["current-user"]);
 
         dispatch({
-          "type": "login",
-          "payload": res.data
+          type: "login",
+          payload: res.data,
         });
       }
     } catch (ex) {
       console.error("Lỗi khôi phục đăng nhập:", ex);
     }
-  }
-
+  };
 
   useEffect(() => {
     checkLogin();
@@ -53,34 +59,63 @@ const TabNavigator = () => {
 
   return (
     <Tab.Navigator>
-
-      <Tab.Screen name="Home" component={Home} options={{ title: "Trang chủ", tabBarIcon: () => <Icon source="home" size={30} /> }} />
-      {user === null ? <>
-        <Tab.Screen name="Auth" component={AuthNavigator} options={{ title: "Đăng nhập", headerShown: false , tabBarIcon: () => <Icon source="login" size={30} /> }} />
-      </> 
-      : 
-      <>
-        <Tab.Screen name="Profile" component={User} options={{ title: "Tài khoản", tabBarIcon: () => <Icon source="account" size={30} /> }} />
-      </>}
-
+      <Tab.Screen
+        name="Home"
+        component={Home}
+        options={{
+          title: "Trang chủ",
+          tabBarIcon: () => <Icon source="home" size={30} />,
+        }}
+      />
+      {user === null ? (
+        <>
+          <Tab.Screen
+            name="Auth"
+            component={AuthNavigator}
+            options={{
+              title: "Đăng nhập",
+              headerShown: false,
+              tabBarIcon: () => <Icon source="login" size={30} />,
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <Tab.Screen
+            name="Profile"
+            component={User}
+            options={{
+              title: "Tài khoản",
+              tabBarIcon: () => <Icon source="account" size={30} />,
+            }}
+          />
+        </>
+      )}
     </Tab.Navigator>
-  )
-}
-
+  );
+};
 
 const App = () => {
-    const [user, dispatch] = useReducer(HotelUserReducer, null)
+  const [user, dispatch] = useReducer(HotelUserReducer, null);
 
   return (
     <HotelUserContext.Provider value={[user, dispatch]}>
       <NavigationContainer>
         <MainStack.Navigator>
-          <MainStack.Screen name="MainTabs" component={TabNavigator} options={{ headerShown: false }} />
-          <MainStack.Screen name="Booking" component={Booking} options={{ headerShown: true, title: "Đặt phòng" }} />
+          <MainStack.Screen
+            name="MainTabs"
+            component={TabNavigator}
+            options={{ title: "Trang chủ", headerShown: false }}
+          />
+          <MainStack.Screen
+            name="Booking"
+            component={Booking}
+            options={{ headerShown: true, title: "Đặt phòng" }}
+          />
         </MainStack.Navigator>
       </NavigationContainer>
     </HotelUserContext.Provider>
-  )
-}
+  );
+};
 
 export default App;
