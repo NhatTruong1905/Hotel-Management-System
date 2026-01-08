@@ -5,7 +5,7 @@ from hotelapp.models import User, Role
 class HandleURLImage(serializers.ModelSerializer):
     def to_representation(self, instance):
         data = super().to_representation(instance)
-        if getattr(instance.avatar,'url',None):
+        if getattr(instance.avatar, 'url', None):
             data['avatar'] = instance.avatar.url
 
         return data
@@ -14,7 +14,8 @@ class HandleURLImage(serializers.ModelSerializer):
 class UserSerializer(HandleURLImage):
     class Meta:
         model = User
-        fields = ['id', 'first_name', 'last_name', 'username', 'password', 'phone', 'address', 'avatar', 'role']
+        fields = ['id', 'first_name', 'last_name', 'username', 'password', 'phone', 'email', 'address', 'avatar',
+                  'role']
         extra_kwargs = {'password': {'write_only': True}}
 
     def create(self, validated_data):
