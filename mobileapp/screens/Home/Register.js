@@ -84,7 +84,7 @@ const Register = () => {
         }
 
         const isPhoneValid = () => {
-            return /^(01|02|03|04|05|06|07|08|09)\d{8}$/.test(customer.phone);
+            return /^(01|02|03|04|05|06|07|08|09)\d{8}$/.test(user.phone);
         }
         if (!isPhoneValid(user.phone)) {
             setErrMsg("Số điện thoại không hợp lệ");
@@ -92,7 +92,7 @@ const Register = () => {
         }
 
         const isEmailValid = () => {
-            return /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(customer.email.toLowerCase());
+            return /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(user.email.toLowerCase());
         };
         if (!isEmailValid(user.email)) {
             setErrMsg("Email không hợp lệ");
@@ -127,6 +127,7 @@ const Register = () => {
                         }
                     }
                 }
+                console.info(form)
                 let res = await APIs.post(endpoints['register'], form, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
@@ -191,12 +192,12 @@ const Register = () => {
 
                         <View style={{ alignItems: "center", marginVertical: 16 }}>
                             {user.avatar ? (
-                                <Image source={{ uri: user.avatar.uri }}style={[MyStyles.avatarCustomer,{ marginBottom: 8 }]}/>
-                            ) 
-                            : 
-                            (
-                                <IconButton icon="account-circle" size={80} onPress={pickImage}/>
-                            )}
+                                <Image source={{ uri: user.avatar.uri }} style={[MyStyles.avatarCustomer, { marginBottom: 8 }]} />
+                            )
+                                :
+                                (
+                                    <IconButton icon="account-circle" size={80} onPress={pickImage} />
+                                )}
 
                             <Button textColor="#1976D2" mode="outlined" icon="image" onPress={pickImage}>Chọn ảnh đại diện</Button>
                         </View>
