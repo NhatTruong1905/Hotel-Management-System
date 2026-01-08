@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { TextInput, HelperText } from 'react-native-paper';
 import MyStyles from "../styles/MyStyles";
 
 const CustomerForm = (props) => {
     const [customer, setCustomer] = useState({
-        fullname: '',
+        full_name: '',
         phone: '',
-        email: ''
+        email: '',
     });
 
     const updateInput = (field, value) => {
@@ -23,14 +23,23 @@ const CustomerForm = (props) => {
         return /^(01|02|03|04|05|06|07|08|09)\d{8}$/.test(customer.phone);
     }
 
+    useEffect(() => {
+        console.log(props.errMsg);
+    }, [props.errMsg])
+
     return (
         <View style={[MyStyles.padding, { backgroundColor: '#fff' }]}>
+            {props.errMsg && (
+            <View style={{ paddingHorizontal: 16 }}>
+                <Text style={{ color: "#D32F2F", fontSize: 13, fontWeight: '500' }}>Vui lòng kiểm tra lại thông tin!</Text>
+            </View>
+            )}
             <Text style={[MyStyles.fontWeight, {fontSize: 15, margin: 5}]}>Thông tin khách hàng</Text>
             
             <TextInput
                 label="Họ và tên"
                 value={customer.fullname}
-                onChangeText={text => updateInput('fullname', text)}
+                onChangeText={text => updateInput('full_name', text)}
                 mode="outlined"
                 left={<TextInput.Icon icon="account" />}
                 style={{marginBottom: 5, backgroundColor: "#fff"}}

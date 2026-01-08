@@ -1,5 +1,8 @@
 from rest_framework import serializers
 from hotelapp.models import User, Role
+from hotelapp.utils import Validate
+import re
+from PIL import Image
 
 
 class HandleURLImage(serializers.ModelSerializer):
@@ -10,6 +13,10 @@ class HandleURLImage(serializers.ModelSerializer):
 
         return data
 
+class UserLoginSerializer(serializers.Serializer):
+    username = serializers.CharField(required=True)
+    password = serializers.CharField(required=True, write_only=True)
+
 
 class UserSerializer(HandleURLImage):
     class Meta:
@@ -17,6 +24,21 @@ class UserSerializer(HandleURLImage):
         fields = ['id', 'first_name', 'last_name', 'username', 'password', 'phone', 'email', 'address', 'avatar',
                   'role']
         extra_kwargs = {'password': {'write_only': True}}
+
+    def validate_phone(self, value):
+        if not Validate.phone(value):
+            raise serializers.ValidationError("Phone number is invalid")
+        return value
+
+    def validate_email(self, value):
+        if not Validate.email(value):
+            raise serializers.ValidationError("Email number is invalid")
+        return value
+
+    def validate_avatar(self, value):
+        if Validate.avatar(value):
+            raise serializers.ValidationError("Avatar image is invalid")
+        return value
 
     def create(self, validated_data):
         u = User(**validated_data)

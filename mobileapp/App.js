@@ -38,7 +38,7 @@ const TabNavigator = () => {
 
   const checkLogin = async () => {
     try {
-      let token = await AsyncStorage.getItem("token");
+      const token = await AsyncStorage.getItem("token");
 
       if (token !== null) {
         let res = await authAPIs(token).get(endpoints["current-user"]);

@@ -84,6 +84,7 @@ const Login = () => {
                         setErrMsg("Username hoặc password sai! Vui lòng thử lại!")
                     }
                     else {
+                        console.log(ex.response)
                         setErrMsg("Đăng nhập thất bại");
                     }
                 }

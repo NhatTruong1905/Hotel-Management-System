@@ -103,7 +103,7 @@ class UserAdmin(admin.ModelAdmin):
 
 
 class CustomerAdmin(admin.ModelAdmin):
-    list_display = ['full_name', 'phone', 'email', 'special_request']
+    list_display = ['full_name', 'phone', 'email']
     search_fields = ['full_name', 'phone']
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
@@ -156,7 +156,7 @@ class BookingRoomInline(admin.StackedInline):
 
 
 class BookingAdmin(admin.ModelAdmin):
-    list_display = ['customer', 'adults', 'children', 'status', 'check_in', 'check_out']
+    list_display = ['customer', 'status', 'check_in', 'check_out', 'special_request']
     search_fields = ['status__status', 'customer__user__last_name']
     inlines = [BookingRoomInline, BookingServiceInline, ]
 

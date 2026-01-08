@@ -63,8 +63,8 @@ class RoomTypeView(viewsets.ViewSet, generics.ListAPIView):
 
         if check_in and check_out:
             try:
-                check_in = datetime.strptime(check_in, format_time)
-                check_out = datetime.strptime(check_out, format_time)
+                check_in = datetime.strptime(check_in, format_time).date()
+                check_out = datetime.strptime(check_out, format_time).date()
                 query = query.filter_by_date(check_in, check_out)
             except Exception as ex:
                 return Response({'error': str(ex)}, status=status.HTTP_400_BAD_REQUEST)
