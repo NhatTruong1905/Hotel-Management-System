@@ -26,15 +26,15 @@ const BookingService = (props) => {
     }, []);
 
     const toggleService = (serviceId, price) => {
-        if (selectedServices.includes(serviceId)) {
-            props.setSelectedServices(selectedServices.filter(id => id !== serviceId))
-            setSelectedServices(selectedServices.filter(id => id !== serviceId));
+        if (selectedServices.some(service => service.id === serviceId)) {
+            props.setSelectedServices(selectedServices.filter(service => service.id !== serviceId))
+            setSelectedServices(selectedServices.filter(service => service.id !== serviceId));
             props.setTotalPriceService(totalPrice - price);
             setTotalPrice(totalPrice - price);
         }
         else {
-            props.setSelectedServices([...selectedServices, serviceId]);
-            setSelectedServices([...selectedServices, serviceId]);
+            props.setSelectedServices([...selectedServices, {"id": serviceId, "price": price}]);
+            setSelectedServices([...selectedServices, {"id": serviceId, "price": price}]);
             props.setTotalPriceService(totalPrice + price);
             setTotalPrice(totalPrice + price);
         }
@@ -51,7 +51,7 @@ const BookingService = (props) => {
 
             <ScrollView style={{ maxHeight: 260, backgroundColor: "white" }}>
                 {services.map((s) => {
-                    const isSelected = selectedServices.includes(s.id);
+                    const isSelected = selectedServices.some(service => service.id === s.id);
                     return (
                         <View key={s.id}>
                             <TouchableOpacity onPress={() => toggleService(s.id, s.price)}>

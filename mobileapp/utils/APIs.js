@@ -1,8 +1,8 @@
 import axios from "axios"
 
 // const BASE_URL = "http://127.0.0.1:8000/"
-// const BASE_URL = "http://192.168.1.4:8000/"
-const BASE_URL = "http://192.168.106.1:8000/"
+const BASE_URL = "http://192.168.1.4:8000/"
+// const BASE_URL = "http://192.168.106.1:8000/"
 
 export const endpoints = {
     "room-groups": "/room-groups/",
@@ -16,7 +16,8 @@ export const endpoints = {
     "date_busy": (typeId) => {
         return `/room-types/${typeId}/date_busy/`
     },
-    "services": "/services/"
+    "services": "/services/",
+    "bookings": "/bookings/"
 }
 
 export const authAPIs = (token) => {
