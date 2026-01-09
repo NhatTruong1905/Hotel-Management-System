@@ -93,10 +93,9 @@ class User(AbstractUser):
 
 class Customer(models.Model):
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
-    full_name = models.CharField(max_length=50, unique=True, default="")
-    email = models.EmailField(default="")
-    phone = models.CharField(max_length=15, default="")
-    special_request = models.TextField(null=True, blank=True)
+    full_name = models.CharField(max_length=50, null=False)
+    email = models.EmailField(null=False)
+    phone = models.CharField(max_length=15, null=False)
 
     def __str__(self):
         return self.full_name
@@ -129,14 +128,15 @@ class Invoice(models.Model):
 
 
 class Booking(models.Model):
-    room = models.ManyToManyField(Room, through="BookingRoom")
-    service = models.ManyToManyField(Service, through='BookingService')
+    rooms = models.ManyToManyField(Room, through="BookingRoom")
+    services = models.ManyToManyField(Service, through='BookingService')
     customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True)
     status = models.ForeignKey(StatusBooking, on_delete=models.SET_NULL, null=True)
-    adults = models.IntegerField()
-    children = models.IntegerField()
     check_in = models.DateField()
     check_out = models.DateField()
+    special_request = models.TextField(null=True, blank=True)
+    created_date = models.DateTimeField(auto_now_add=True)
+    updated_date = models.DateTimeField(auto_now=True)
 
     objects = queryset_admins.RoomFullProportionQuerySet.as_manager()
 

@@ -13,10 +13,13 @@ class RoomQuerySet(models.QuerySet):
         return self.filter(Q(type__name__icontains=q) | Q(description__icontains=q))
 
     def filter_by_date(self, check_in, check_out):
-        return self.exclude(
-            booking_room__booking__check_in__lt=check_out,
-            booking_room__booking__check_out__gt=check_in
-        )
+        from hotelapp.models import BookingRoom
+        busy_room_ids = BookingRoom.objects.filter(
+            booking__check_in__lt=check_out,
+            booking__check_out__gt=check_in
+        ).values_list('room_id', flat=True)
+
+        return self.exclude(id__in=busy_room_ids).distinct()
 
     def filter_room_busy(self):
         rooms = self.filter(

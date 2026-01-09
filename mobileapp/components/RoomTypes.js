@@ -6,6 +6,7 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import MyStyles from "../styles/MyStyles";
 import APIs, { endpoints } from "../utils/APIs";
 import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const RoomTypes = ({ roomGroupId }) => {
     const [rooms, setRooms] = useState([]);
@@ -73,9 +74,24 @@ const RoomTypes = ({ roomGroupId }) => {
              setPage(p => p + 1);
     };
 
+    const handleNav = async (item) => {
+        try {
+            const token = await AsyncStorage.getItem("token");
+            if (token) {
+                nav.navigate("Booking", {typeId: item.id, price: item.price, name: item.name})
+            }
+            else {
+                nav.navigate("Auth", {screen: "Login"});
+            }
+        }
+        catch (err) {
+            console.log(err);
+        }
+    }
+
     const renderItem = ({ item }) => (
         <List.Item
-            onPress={()  => {nav.navigate("Booking", {typeId: item.id, price: item.price})}}
+            onPress={() => handleNav(item)}
             style={MyStyles.padding}
             title={() => (
                 <Text style={[MyStyles.textBold, MyStyles.marginText]}>Loại phòng: {item.name}</Text>

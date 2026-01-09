@@ -16,13 +16,25 @@ const BookingDate = (props) => {
     const MIN = 1;
     const MAX = numberRooms;
 
-    const getDate = (iso) => {
-        return iso.toISOString().split("T")[0];
+    const getDate = (date) => {
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        return `${year}-${month}-${day}`
+    }
+
+    const formatDateVN = (date) => {
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        return `${day}-${month}-${year}`;
     }
 
     const loadRooms = async () => {
         const res = await APIs.get(`${endpoints["rooms"](props.typeId)}?check_in=${getDate(checkIn)}&check_out=${getDate(checkOut)}`);
         setNumberRooms(res.data.count);
+        props.setNumberRooms(res.data.count);
+        console.log(res.data.count);
     }
 
     const loadDateBusy = async () => {
@@ -63,16 +75,19 @@ const BookingDate = (props) => {
 
     useEffect(() => {
         loadRooms();
-    }, [props.checkIn, props, checkOut]);
+    }, [checkIn, checkOut]);
 
     useEffect(() => {
         loadDateBusy();
     }, [])
 
-    const formatDate = (date) => date.toLocaleDateString("vi-VN");
+
 
     return (
         <View style={{backgroundColor: "#fff"}}>
+            <View style={[MyStyles.padding, { paddingBottom: 0 }]}>
+                <Text style={{ fontSize: 18, fontWeight: "bold", color: "#1976D2" }}>Loại phòng: {props.name}</Text>
+            </View>
             <View style={[MyStyles.padding, { gap: 16 }, MyStyles.row]}>
                 <TouchableOpacity
                     onPress={() => openSetDate("checkin")}
@@ -81,7 +96,7 @@ const BookingDate = (props) => {
                     <IconButton icon="calendar-check" size={28} />
                     <View>
                         <Text style={{ fontSize: 14, color: "#555" }}>Check-in</Text>
-                        <Text style={{ fontWeight: "600", fontSize: 16 }}> {formatDate(checkIn)}</Text>
+                        <Text style={{ fontWeight: "600", fontSize: 16 }}> {formatDateVN(checkIn)}</Text>
                     </View>
                 </TouchableOpacity>
 
@@ -92,7 +107,7 @@ const BookingDate = (props) => {
                     <IconButton icon="calendar-range" size={28} />
                     <View>
                         <Text style={{ fontSize: 14, color: "#555" }}>Check-out</Text>
-                        <Text style={{ fontWeight: "600", fontSize: 16 }}> {formatDate(checkOut)}</Text>
+                        <Text style={{ fontWeight: "600", fontSize: 16 }}> {formatDateVN(checkOut)}</Text>
                     </View>
                 </TouchableOpacity>
             </View>
@@ -100,7 +115,7 @@ const BookingDate = (props) => {
             {showDate && (
             <View style={{ marginHorizontal: 16, marginTop: 8 }}>
                 <Text style={{ fontSize: 14, fontWeight: "600", marginBottom: 8 }}>Chọn ngày {type === "checkin" ? "nhận phòng" : "trả phòng"}</Text>
-                <Calendar markedDates={dateBusy} onDayPress={onDayPress} minDate={type === "checkout" ? checkIn.toISOString().split("T")[0] : new Date(new Date().setDate(new Date().getDate() + 1)).toISOString().split("T")[0]}/>
+                <Calendar markedDates={dateBusy} onDayPress={onDayPress} minDate={type === "checkout" ? getDate(checkIn) : getDate(new Date(new Date().setDate(new Date().getDate() + 1)))}/>
             </View>
             )}
 
@@ -123,7 +138,7 @@ const BookingDate = (props) => {
                                 iconColor={count > MIN ? "#1976D2" : "#BDBDBD"}
                                 size={18}
                                 onPress={() => { if (count > MIN) {
-                                    props.setNumberRooms(count - 1);
+                                    props.setCount(count - 1);
                                     setCount(count - 1);
                                 } }}
                             />
@@ -135,7 +150,7 @@ const BookingDate = (props) => {
                                 iconColor={count < MAX ? "#1976D2" : "#BDBDBD"}
                                 size={18}
                                 onPress={() => { if (count < MAX) {
-                                    props.setNumberRooms(count + 1);
+                                    props.setCount(count + 1);
                                     setCount(count + 1);
                                 } }}
                             />
@@ -145,7 +160,6 @@ const BookingDate = (props) => {
                 )
                 :
                 (<View style={[MyStyles.alignItems, MyStyles.row, MyStyles.padding, {borderRadius: 12, backgroundColor: "#FFF5F5", borderWidth: 1, borderColor: "#FFCDD2" }]}>
-                    {props.setNumberRooms(0)}
                     <IconButton icon="close-circle" size={22} iconColor="#D32F2F" style={{ margin: 0 }} />
                     <View style={{ flex: 1, marginLeft: 8 }}>
                         <Text style={{ fontSize: 11, color: "#E53935", fontWeight: '600', textTransform: 'uppercase' }}>Tình trạng phòng</Text>
