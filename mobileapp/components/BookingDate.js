@@ -75,11 +75,9 @@ const BookingDate = (props) => {
 
     useEffect(() => {
         loadRooms();
-    }, [checkIn, checkOut]);
-
-    useEffect(() => {
         loadDateBusy();
-    }, [])
+        props.setUpdateDate(false);
+    }, [checkIn, checkOut, props.updateDate]);
 
 
 

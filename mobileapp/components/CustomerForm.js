@@ -24,7 +24,7 @@ const CustomerForm = (props) => {
     }
 
     useEffect(() => {
-        console.log(props.errMsg);
+
     }, [props.errMsg])
 
     return (

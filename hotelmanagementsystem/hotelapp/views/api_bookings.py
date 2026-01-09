@@ -7,7 +7,7 @@ from datetime import datetime
 from hotelapp.serializers.serializer_bookings import BookingSerializer
 
 
-class BookingViewSet(viewsets.ViewSet, generics.CreateAPIView):
+class BookingViewSet(viewsets.ViewSet, generics.CreateAPIView, generics.ListAPIView):
     queryset = Booking.objects.all()
     serializer_class = serializer_bookings.BookingSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -30,10 +30,10 @@ class BookingViewSet(viewsets.ViewSet, generics.CreateAPIView):
                 raise IndexError
             rooms = rooms[:number_rooms]
         except IndexError as error:
-            return Response({"error": "Someone just booked a room"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"error": "Someone just booked a room", "id": "no_rooms"}, status=status.HTTP_400_BAD_REQUEST)
 
         customer = request.data.get("customer")
-        customer["user_id"] = request.user.id
+        customer["user"] = request.user.id
         special_request = request.data.get("specialRequest")
 
         try:

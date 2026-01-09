@@ -7,6 +7,8 @@ import { Button, Text, TextInput } from "react-native-paper";
 import MyStyles from "../../../styles/MyStyles";
 import APIs, { authAPIs, endpoints } from "../../../utils/APIs";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Alert } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 
 const Booking = ({ route }) => {
@@ -16,7 +18,6 @@ const Booking = ({ route }) => {
     const [numberRooms, setNumberRooms] = useState(0);
     const [count, setCount] = useState(1);
     const [totalPriceService, setTotalPriceService] = useState(0);
-    const [isLogin, setLogin] = useState(false);
     const [errMsg, setErrMsg] = useState(false)
     const [customer, setCustomer] = useState({
         full_name: "",
@@ -24,12 +25,22 @@ const Booking = ({ route }) => {
         email: "",
     })
     const [specialRequest, setSpecialRequest] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [updateDate, setUpdateDate] = useState(false);
+    const nav = useNavigation();
 
     const getDate = (date) => {
         const y = date.getFullYear();
         const m = String(date.getMonth() + 1).padStart(2, '0');
         const d = String(date.getDate()).padStart(2, '0');
         return `${y}-${m}-${d}`;
+    }
+
+    const formatDateVN = (date) => {
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        return `${day}-${month}-${year}`;
     }
 
     const isEmailValid = () => {
@@ -60,7 +71,7 @@ const Booking = ({ route }) => {
     const save = async () => {
         if (!validate())
             return;
-
+        setLoading(true)
         const data = {
             "roomTypeId": route.params.typeId,
             "roomTypePrice": route.params.price,
@@ -75,16 +86,32 @@ const Booking = ({ route }) => {
         try {
             const token = await AsyncStorage.getItem("token");
             if (token) {
-                setLogin(true);
                 const res = await authAPIs(token).post(endpoints["bookings"], data);
                 console.log(res.data);
-            }
-            else {
-                setLogin(false);
+                nav.navigate('MainTabs', { screen: 'MyBooking' });
             }
         }
         catch (ex) {
-            console.log(ex.response.data);
+            if (ex.response.data) {
+                if (ex.response.data.id === "no_rooms") {
+                    Alert.alert("Thông báo hết phòng",
+                        `Rất tiếc, phòng bạn chọn đã hết từ ngày ${formatDateVN(checkIn)} đến ${formatDateVN(checkOut)} do có người vừa hoàn tất giữ chỗ hoặc thanh toán.`,
+                        [{ text: "Tìm phòng khác" }, { text: "Đã hiểu"}]
+                    );
+                }
+                else {
+                    Alert.alert("Thông báo Lỗi hệ thống", "vui lòng thử lại sau!");
+                }
+                console.log(ex.response.data);
+            }
+            else {
+                Alert.alert("Thông báo Lỗi hệ thống, vui lòng thử lại sau!");
+                console.log(ex);
+            }
+            console.log(ex);
+        }
+        finally {
+            setLoading(false);
         }
         
     }
@@ -96,7 +123,7 @@ const Booking = ({ route }) => {
     return (
         <>
             <ScrollView>
-                <BookingDate setCount={setCount} name={route.params.name} typeId={route.params.typeId} setNumberRooms={setNumberRooms} setCheckIn={setCheckIn} setCheckOut={setCheckOut} />
+                <BookingDate setUpdateDate={setUpdateDate} updateDate={updateDate} setCount={setCount} name={route.params.name} typeId={route.params.typeId} setNumberRooms={setNumberRooms} setCheckIn={setCheckIn} setCheckOut={setCheckOut} />
                 <BookingService setTotalPriceService={setTotalPriceService} setSelectedServices={setSelectedServices} />
                 <CustomerForm errMsg={errMsg} setCustomer={setCustomer} />
                 <View style={[MyStyles.padding]}>
@@ -116,7 +143,7 @@ const Booking = ({ route }) => {
                     (
                     <>
                     <Text style={{ fontWeight: 'bold', color: '#1976D2', fontSize: 20, marginBottom: 10 }}>Tổng tiền: {(route.params.price * count + totalPriceService).toLocaleString()} VNĐ</Text>
-                    <Button onPress={save} style={[MyStyles.padding, {marginBottom: 25}]} labelStyle={{ fontWeight: 700, fontSize: 15 }} mode="contained" buttonColor="#1A237E">ĐẶT PHÒNG NGAY</Button>
+                    <Button loading={loading} disabled={loading} onPress={() => {save(); setUpdateDate(true)}} style={[MyStyles.padding, {marginBottom: 25}]} labelStyle={{ fontWeight: 700, fontSize: 15 }} mode="contained" buttonColor="#1A237E">ĐẶT PHÒNG NGAY</Button>
                     </>
                     )
                     :

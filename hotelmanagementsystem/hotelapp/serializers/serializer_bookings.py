@@ -16,7 +16,6 @@ class BookingServiceSerializer(serializers.ModelSerializer):
         fields = ["service", "price_service"]
 
 class CustomerSerializer(serializers.ModelSerializer):
-    user = UserSerializer(read_only=True)
     class Meta:
         model = Customer
         fields = ["full_name", "phone", "email", "user"]
@@ -45,7 +44,9 @@ class BookingSerializer(serializers.ModelSerializer):
         rooms_data = validated_data.pop("rooms")
         services_data = validated_data.pop("services", [])
         customer_data = validated_data.pop("customer")
-        booking = Booking.objects.create(**validated_data, status=StatusBooking.objects.get(pk=1))
+
+        customer, _ = Customer.objects.get_or_create(**customer_data)
+        booking = Booking.objects.create(**validated_data, customer=customer, status=StatusBooking.objects.get(pk=1))
 
         for room in rooms_data:
             BookingRoom.objects.create(booking=booking, room=room["room"], price_room=room["price_room"])
@@ -53,6 +54,5 @@ class BookingSerializer(serializers.ModelSerializer):
         for service in services_data:
             BookingService.objects.create(booking=booking, service=service["service"], price_service=service["price_service"])
 
-        Customer.objects.get_or_create(**customer_data, booking=booking)
 
         return booking
