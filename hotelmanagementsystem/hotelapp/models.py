@@ -81,8 +81,7 @@ class Service(models.Model):
 
 
 class User(AbstractUser):
-    avatar = CloudinaryField(
-        default='https://res.cloudinary.com/dt1pa28g2/image/upload/v1767275818/avatar-django_ayq31s.jpg')
+    avatar = CloudinaryField(default='https://res.cloudinary.com/dt1pa28g2/image/upload/v1766002622/avt_doctor_um1ddj_c_fill_w_128_h_128_v6f3ny.jpg')
     role = models.ForeignKey(Role, on_delete=models.PROTECT, null=True)
     phone = models.CharField(max_length=15)
     address = models.TextField(null=False)
