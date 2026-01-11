@@ -32,7 +32,7 @@ const User = () => {
                 <Text variant="bodyLarge" style={{ color: 'gray' }}>@{user.username}</Text>
             </View>
 
-            <Card style={{ marginBottom: 20 }}>
+            <Card style={{ marginBottom: 20, backgroundColor: "#f8f8f8ff" }}>
                 <Card.Content>
                     <Text>Email: {user.email || "Chưa cập nhật"}</Text>
                     <Divider style={{ marginVertical: 10 }} />
@@ -41,7 +41,7 @@ const User = () => {
                     <Text>Địa chỉ: {user.address || "Chưa cập nhật"}</Text>
                 </Card.Content>
             </Card>
-            <Button mode="contained-tonal" icon="account" onPress={logout}>Đăng xuất</Button>
+            <Button textColor="white" style={{backgroundColor: "#1976D2"}} mode="contained-tonal" icon="account" onPress={logout}>Đăng xuất</Button>
         </View>
     )
 

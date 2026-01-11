@@ -12,6 +12,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { authAPIs, endpoints } from "./utils/APIs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Booking from "./screens/Home/Booking/Booking";
+import MyBooking from "./screens/Home/Booking/MyBooking";
 
 const Stack = createNativeStackNavigator();
 const MainStack = createNativeStackNavigator();
@@ -81,6 +82,14 @@ const TabNavigator = () => {
         </>
       ) : (
         <>
+          <Tab.Screen
+            name="MyBooking"
+            component={MyBooking}
+            options={{
+              title: "Booking",
+              tabBarIcon: () => <Icon source="calendar-check" size={30} />,
+            }}
+          />
           <Tab.Screen
             name="Profile"
             component={User}
