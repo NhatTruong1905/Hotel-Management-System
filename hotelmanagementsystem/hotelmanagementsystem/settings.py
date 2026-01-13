@@ -59,6 +59,14 @@ REST_FRAMEWORK = {
     )
 }
 
+
+VNPAY_CONFIG = {
+    "vnp_TmnCode": "XEKV2LQ4",  
+    "vnp_HashSecret": "BYT49PXFS4A648ORRNL8QC7HCBFD10MW",
+    "vnp_Url": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html",
+    "vnp_ReturnUrl": "http://localhost:3000/api/vnpay/callback/",
+}
+
 CORS_ALLOW_ALL_ORIGINS = True
 
 ROOT_URLCONF = 'hotelmanagementsystem.urls'
