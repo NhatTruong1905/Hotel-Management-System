@@ -28,6 +28,13 @@ ALLOWED_HOSTS = ['*']
 
 # Application definition
 
+EMAIL_USE_TLS = True
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_HOST_USER = 'hotelsystemneuralnetwork@gmail.com'
+EMAIL_HOST_PASSWORD = 'iwuojarllknffcaw'
+DEFAULT_FROM_EMAIL = 'Hotel System <hotelsystemneuralnetwork@gmail.com>'
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .container { font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #000; padding: 20px; color: #000; }
+        .header { border-bottom: 2px solid #000; padding-bottom: 10px; text-align: center; }
+        .content { line-height: 1.6; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { text-align: left; border-bottom: 1px solid #000; padding: 8px 0; font-size: 14px; }
+        td { padding: 8px 0; border-bottom: 1px dotted #ccc; font-size: 14px; }
+        .total-row { font-weight: bold; border-top: 1px solid #000; }
+        .warning { background-color: #f2f2f2; padding: 10px; border: 1px dashed #000; margin-top: 20px; font-size: 13px; }
+        .footer { font-size: 11px; margin-top: 30px; text-align: center; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2 style="margin: 0;">XÁC NHẬN ĐẶT PHÒNG</h2>
+        </div>
+
+        <div class="content">
+            <p>Chào <strong>{{ customer_name }}</strong>,</p>
+            <p>Thông tin chi tiết mã đặt phòng của bạn:</p>
+            <p style="margin: 0;">Ngày nhận phòng: <strong>{{ check_in }}</strong></p>
+            <p style="margin: 0;">Ngày trả phòng: <strong>{{ check_out }}</strong></p>
+            <p style="margin: 0;">Loại phòng: <strong>{{ room_type }}</strong></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tên phòng</th>
+                        <th style="text-align: right;">Đơn giá/Đêm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for room in rooms %}
+                    <tr>
+                        <td>{{ room.name }}
+                            <br>
+                            <span style="font-size: 12px; color: #555;">
+                                Thời gian: {{ days }} ngày
+                            </span>
+                        </td>
+                        <td style="text-align: right;">
+                            <strong>{{days}} x {{ room.price_room|floatformat:"0" }}</strong>
+                            <br>
+                            <strong>{{ room.total_price|floatformat:"0" }} VNĐ</strong>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if services %}
+            <table style="margin-top: 10px;">
+                <thead>
+                    <tr>
+                        <th>Dịch vụ đi kèm</th>
+                        <th style="text-align: right;">Giá</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for service in services %}
+                    <tr>
+                        <td>{{ service.name }}</td>
+                        <td style="text-align: right;"><strong>{{ service.price_service|floatformat:"0" }} VNĐ</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+
+            <table>
+                <tr class="total-row">
+                    <td>TỔNG CỘNG:</td>
+                    <td style="text-align: right; font-size: 18px;">{{ total_price }} VNĐ</td>
+                </tr>
+            </table>
+
+            <div class="warning">
+                ⚠️ <strong>Lưu ý:</strong> Bạn có 30 phút để thanh toán. Sau thời gian này hệ thống sẽ tự động hủy booking nếu chưa nhận được thanh toán.
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Cảm ơn bạn đã lựa chọn dịch vụ của chúng tôi!<br>Đây là email tự động, vui lòng không trả lời.</p>
+        </div>
+    </div>
+</body>
+</html>
