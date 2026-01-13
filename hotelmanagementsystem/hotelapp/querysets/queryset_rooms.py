@@ -23,12 +23,12 @@ class RoomQuerySet(models.QuerySet):
 
     def filter_room_busy(self):
         rooms = self.filter(
-            booking_room__booking__check_out__gt=date.today()
+            booking_rooms__booking__check_out__gt=date.today()
         ).values(
-            "booking_room__room_id",
-            "booking_room__room__type_id",
-            "booking_room__booking__check_in",
-            "booking_room__booking__check_out"
+            "booking_rooms__room_id",
+            "booking_rooms__room__type_id",
+            "booking_rooms__booking__check_in",
+            "booking_rooms__booking__check_out"
         )
 
         if not rooms:
@@ -37,18 +37,18 @@ class RoomQuerySet(models.QuerySet):
         room_busy_by_date = defaultdict(set)
 
         for room in rooms:
-            current_date = room["booking_room__booking__check_in"]
-            check_out = room["booking_room__booking__check_out"]
-            room_id = room["booking_room__room_id"]
+            current_date = room["booking_rooms__booking__check_in"]
+            check_out = room["booking_rooms__booking__check_out"]
+            room_id = room["booking_rooms__room_id"]
 
             while current_date < check_out:
                 room_busy_by_date[current_date].add(room_id)
                 current_date += timedelta(days=1)
 
         from hotelapp.models import Room
-        total_rooms = Room.objects.filter(type_id=rooms[0]["booking_room__room__type_id"]).count()
+        total_rooms = Room.objects.filter(type_id=rooms[0]["booking_rooms__room__type_id"]).count()
 
-        full_booked_date = [day for day, rooms in room_busy_by_date.items()if len(rooms) == total_rooms]
+        full_booked_date = [day for day, rooms in room_busy_by_date.items() if len(rooms) == total_rooms]
 
         return full_booked_date
 
