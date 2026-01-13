@@ -88,7 +88,7 @@ const Booking = ({ route }) => {
             if (token) {
                 const res = await authAPIs(token).post(endpoints["bookings"], data);
                 console.log(res.data);
-                nav.navigate('MainTabs', { screen: 'MyBooking' });
+                // nav.navigate('MainTabs', { screen: 'MyBooking' });
             }
         }
         catch (ex) {
@@ -117,7 +117,7 @@ const Booking = ({ route }) => {
     }
 
     useEffect(() => {
-
+    
     }, [numberRooms, totalPriceService])
 
     return (
@@ -142,7 +142,7 @@ const Booking = ({ route }) => {
                     {numberRooms > 0 ?
                     (
                     <>
-                    <Text style={{ fontWeight: 'bold', color: '#1976D2', fontSize: 20, marginBottom: 10 }}>Tổng tiền: {(route.params.price * count + totalPriceService).toLocaleString()} VNĐ</Text>
+                    <Text style={{ fontWeight: 'bold', color: '#1976D2', fontSize: 20, marginBottom: 10 }}>Tổng tiền: {(route.params.price * count * parseInt(checkOut.getDate() - checkIn.getDate()) + totalPriceService).toLocaleString()} VNĐ</Text>
                     <Button loading={loading} disabled={loading} onPress={() => {save(); setUpdateDate(true)}} style={[MyStyles.padding, {marginBottom: 25}]} labelStyle={{ fontWeight: 700, fontSize: 15 }} mode="contained" buttonColor="#1A237E">ĐẶT PHÒNG NGAY</Button>
                     </>
                     )

@@ -1,6 +1,8 @@
+from datetime import datetime
 from rest_framework import serializers
+from django.utils import timezone
 
-from hotelapp.models import Booking, BookingRoom, BookingService, Customer, StatusBooking
+from hotelapp.models import Booking, BookingRoom, BookingService, Customer, StatusBooking, Room, Service
 from hotelapp.utils import Validate
 from .serializer_users import UserSerializer
 
@@ -38,7 +40,30 @@ class BookingSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Booking
-        fields = ["check_in", "check_out", "status", "booking_rooms", "booking_services", "customer", "special_request"]
+        fields = ["check_in", "check_out", "status", "status_id", "booking_rooms", "booking_services", "customer", "special_request", "created_date"]
+
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data.pop("special_request")
+
+        pk_rooms = [room["room"] for room in data["booking_rooms"]]
+        pk_services = [service["service"] for service in data["booking_services"]]
+
+        name_rooms = Room.objects.filter(pk__in=pk_rooms)
+        name_services = Service.objects.filter(pk__in=pk_services)
+
+        for i, room in enumerate(data["booking_rooms"]):
+            room["name"] = name_rooms[i].name
+
+        for i, service in enumerate(data["booking_services"]):
+            service["name"] = name_services[i].name
+
+        data["status"] = StatusBooking.objects.get(pk=data["status"]).status
+
+        data["created_date"] = datetime.fromisoformat(data["created_date"]).strftime("%d-%m-%Y %H:%M:%S")
+
+        return data
 
     def create(self, validated_data):
         rooms_data = validated_data.pop("booking_rooms")
