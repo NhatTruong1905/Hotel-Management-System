@@ -13,6 +13,7 @@ import { authAPIs, endpoints } from "./utils/APIs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Booking from "./screens/Home/Booking/Booking";
 import MyBooking from "./screens/Home/Booking/MyBooking";
+import BookingDetail from "./screens/Home/Booking/BookingDetail";
 
 const Stack = createNativeStackNavigator();
 const MainStack = createNativeStackNavigator();
@@ -35,27 +36,27 @@ const AuthNavigator = () => {
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
-const [user, dispatch] = useContext(HotelUserContext);
+    const [user, dispatch] = useContext(HotelUserContext);
 
-const checkLogin = async () => {
-    try {
-        const token = await AsyncStorage.getItem("token");
-        if (token !== null) {
-            try {
-                const res = await authAPIs(token).get(endpoints["current-user"]);
-                dispatch({type: "login", payload: res.data,});
-            } catch (err) {
-                console.log(err);
+    const checkLogin = async () => {
+        try {
+            const token = await AsyncStorage.getItem("token");
+            if (token !== null) {
+                try {
+                    const res = await authAPIs(token).get(endpoints["current-user"]);
+                    dispatch({type: "login", payload: res.data,});
+                } catch (err) {
+                    console.log(err);
+                }
             }
+        } catch (ex) {
+            console.error("Lỗi khôi phục đăng nhập:", ex);
         }
-    } catch (ex) {
-        console.error("Lỗi khôi phục đăng nhập:", ex);
-    }
-};
+    };
 
-  useEffect(() => {
-    checkLogin();
-  }, []);
+    useEffect(() => {
+        checkLogin();
+    }, []);
 
   return (
     <Tab.Navigator>
@@ -87,6 +88,7 @@ const checkLogin = async () => {
             options={{
               title: "Booking",
               tabBarIcon: () => <Icon source="calendar-check" size={30} />,
+              unmountOnBlur: true
             }}
           />
           <Tab.Screen
@@ -119,6 +121,11 @@ const App = () => {
             name="Booking"
             component={Booking}
             options={{ headerShown: true, title: "Đặt phòng" }}
+          />
+          <MainStack.Screen
+            name="BookingDetail"
+            component={BookingDetail}
+            options={{ title: "Chi tiết booking" }} 
           />
         </MainStack.Navigator>
       </NavigationContainer>

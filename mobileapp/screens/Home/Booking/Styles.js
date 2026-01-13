@@ -38,5 +38,11 @@ export default StyleSheet.create({
         color: "#fff",
         fontWeight: "bold",
         fontSize: 16
-    }
+    },
+    card: { 
+        backgroundColor: '#fff', 
+        padding: 15, 
+        marginBottom: 10, 
+        borderRadius: 8, 
+    },
 });
