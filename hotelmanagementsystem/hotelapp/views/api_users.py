@@ -4,9 +4,11 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 import os
 
-from hotelapp.models import User
+from hotelapp.models import User, Booking
 from hotelapp.serializers import serializer_users
 import requests
+
+from hotelapp.serializers.serializer_bookings import BookingSerializer
 
 
 class UserLoginViewSet(viewsets.ViewSet):
@@ -43,10 +45,10 @@ class UserLoginViewSet(viewsets.ViewSet):
 class UserView(viewsets.ViewSet):
     queryset = User.objects.filter(is_active=True)
     serializer_class = serializer_users.UserSerializer
-    parser_classes = (parsers.MultiPartParser,)
+    parser_classes = [parsers.MultiPartParser]
 
     def get_permissions(self):
-        if self.action == 'get_current_user':
+        if self.action in ['get_current_user', "get_bookings"]:
             return [permissions.IsAuthenticated()]
 
         return [permissions.AllowAny()]

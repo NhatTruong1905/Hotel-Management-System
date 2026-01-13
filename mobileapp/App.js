@@ -35,24 +35,23 @@ const AuthNavigator = () => {
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
-  const [user, dispatch] = useContext(HotelUserContext);
+const [user, dispatch] = useContext(HotelUserContext);
 
-  const checkLogin = async () => {
+const checkLogin = async () => {
     try {
-      const token = await AsyncStorage.getItem("token");
-
-      if (token !== null) {
-        let res = await authAPIs(token).get(endpoints["current-user"]);
-
-        dispatch({
-          type: "login",
-          payload: res.data,
-        });
-      }
+        const token = await AsyncStorage.getItem("token");
+        if (token !== null) {
+            try {
+                const res = await authAPIs(token).get(endpoints["current-user"]);
+                dispatch({type: "login", payload: res.data,});
+            } catch (err) {
+                console.log(err);
+            }
+        }
     } catch (ex) {
-      console.error("Lỗi khôi phục đăng nhập:", ex);
+        console.error("Lỗi khôi phục đăng nhập:", ex);
     }
-  };
+};
 
   useEffect(() => {
     checkLogin();

@@ -1,7 +1,9 @@
 from django.contrib.auth.models import AbstractUser
 from cloudinary.models import CloudinaryField
 from django.db import models
-from hotelapp.querysets import queryset_rooms, queryset_admins
+
+import hotelapp.querysets.queryset_invoices
+from hotelapp.querysets import queryset_rooms, queryset_bookings
 
 
 class Role(models.Model):
@@ -91,7 +93,7 @@ class User(AbstractUser):
 
 
 class Customer(models.Model):
-    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name="customers")
     full_name = models.CharField(max_length=50, null=False)
     email = models.EmailField(null=False)
     phone = models.CharField(max_length=15, null=False)
@@ -123,13 +125,13 @@ class Invoice(models.Model):
     booking = models.ForeignKey("Booking", on_delete=models.PROTECT, null=True)
     created_date = models.DateTimeField(auto_now_add=True)
 
-    objects = queryset_admins.RevenueQuerySet.as_manager()
+    objects = hotelapp.querysets.queryset_invoices.InvoiceQuerySet.as_manager()
 
 
 class Booking(models.Model):
     rooms = models.ManyToManyField(Room, through="BookingRoom")
     services = models.ManyToManyField(Service, through='BookingService')
-    customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True)
+    customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True, related_name='bookings')
     status = models.ForeignKey(StatusBooking, on_delete=models.SET_NULL, null=True)
     check_in = models.DateField()
     check_out = models.DateField()
@@ -137,22 +139,22 @@ class Booking(models.Model):
     created_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True)
 
-    objects = queryset_admins.RoomFullProportionQuerySet.as_manager()
+    objects = queryset_bookings.BookingQuerySet.as_manager()
 
     def __str__(self):
         return f"Khách hàng {self.customer}"
 
 
 class BookingService(models.Model):
-    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True)
+    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True, related_name="booking_services")
     service = models.ForeignKey(Service, on_delete=models.CASCADE, null=True)
     price_service = models.FloatField(blank=True, null=True)
     created_date = models.DateTimeField(auto_now_add=True)
 
 
 class BookingRoom(models.Model):
-    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True)
-    room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True, related_name='booking_room')
+    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, null=True, related_name="booking_rooms")
+    room = models.ForeignKey(Room, on_delete=models.CASCADE, null=True, related_name='booking_rooms')
     price_room = models.FloatField(blank=True, null=True)
     created_date = models.DateTimeField(auto_now_add=True)
 
