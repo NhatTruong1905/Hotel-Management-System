@@ -82,7 +82,7 @@ const BookingDate = (props) => {
 
 
     return (
-        <View style={{backgroundColor: "#fff"}}>
+        <View style={[MyStyles.padding, {backgroundColor: "#fff"}]}>
             <View style={[MyStyles.padding, { paddingBottom: 0 }]}>
                 <Text style={{ fontSize: 18, fontWeight: "bold", color: "#1976D2" }}>Loại phòng: {props.name}</Text>
             </View>
@@ -120,14 +120,12 @@ const BookingDate = (props) => {
             {numberRooms > 0 ? 
                 (<View style={[MyStyles.row, MyStyles.alignItems, MyStyles.padding, MyStyles.gap]}>
                     <View style={[MyStyles.alignItems, MyStyles.row, {paddingVertical: 8, paddingHorizontal: 12, borderRadius: 12, backgroundColor: "#E8F5E9", flex: 1, marginTop: 18 }]}>
-                        <IconButton icon="check-circle" size={22} iconColor="#2E7D32" />
                         <View style={{ flex: 1, marginLeft: 4 }}>
                             <Text style={{ fontSize: 11, color: "#43A047", fontWeight: '600', textTransform: 'uppercase' }}>Tình trạng phòng</Text>
                             <Text style={{ fontSize: 15, fontWeight: "700", color: "#1B5E20" }}>Còn {numberRooms} phòng trống</Text>
                         </View>
                     </View>
                     <View>
-                        <Text style={[{ fontSize: 13, color: "#666", marginBottom: 4, fontWeight: '500' }]}>Chọn số phòng</Text>
                         <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#e0e0e0', borderRadius: 20, paddingHorizontal: 4 }}>
                             <IconButton
                                 icon="minus"
@@ -158,7 +156,6 @@ const BookingDate = (props) => {
                 )
                 :
                 (<View style={[MyStyles.alignItems, MyStyles.row, MyStyles.padding, {borderRadius: 12, backgroundColor: "#FFF5F5", borderWidth: 1, borderColor: "#FFCDD2" }]}>
-                    <IconButton icon="close-circle" size={22} iconColor="#D32F2F" style={{ margin: 0 }} />
                     <View style={{ flex: 1, marginLeft: 8 }}>
                         <Text style={{ fontSize: 11, color: "#E53935", fontWeight: '600', textTransform: 'uppercase' }}>Tình trạng phòng</Text>
                         <Text style={{ fontSize: 15, fontWeight: "700", color: "#C62828" }}>Khoảng thời gian này đã hết phòng</Text>

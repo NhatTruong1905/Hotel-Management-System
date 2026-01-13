@@ -6,7 +6,7 @@ from django.db.models.functions import TruncMonth, TruncYear, TruncQuarter
 
 class BookingQuerySet(models.QuerySet):
     def filter_by_user(self, user_id):
-        return self.exclude(status_id=4).filter(customer__user_id=user_id)
+        return self.exclude(status_id=4).filter(customer__user_id=user_id).order_by("-updated_date")
 
     def get_room_count(self):
         from hotelapp.models import Room

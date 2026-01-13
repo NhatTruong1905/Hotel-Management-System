@@ -11,15 +11,10 @@ from hotelapp.serializers.serializer_bookings import BookingSerializer
 class BookingViewSet(viewsets.ViewSet, generics.CreateAPIView, generics.ListAPIView):
     queryset = Booking.objects.all()
     serializer_class = serializer_bookings.BookingSerializer
-    # permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        queryset = self.queryset
-
-        user_id = self.request.query_params.get("user_id")
-        if user_id:
-            queryset = queryset.filter_by_user(user_id=user_id)
-
+        queryset = self.queryset.filter_by_user(user_id=self.request.user.id)
         return queryset
 
 
