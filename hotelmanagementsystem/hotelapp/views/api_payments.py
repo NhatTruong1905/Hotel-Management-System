@@ -50,3 +50,5 @@ class PaymentView(viewsets.ViewSet):
         payment_url = f"{settings.VNPAY_CONFIG['vnp_Url']}?{query_string}&vnp_SecureHash={secure_hash}"
 
         return Response({"payment_url": payment_url}, status=status.HTTP_200_OK)
+
+

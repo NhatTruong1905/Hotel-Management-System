@@ -63,8 +63,9 @@ class BookingViewSet(viewsets.ViewSet, generics.CreateAPIView, generics.ListAPIV
             serializer.is_valid(raise_exception=True)
             instance = serializer.save()
 
-            delete_booking.apply_async(kwargs={"id": instance.id}, countdown=30)
+            delete_booking.apply_async(kwargs={"id": instance.id}, countdown=(30 * 60))
         except Exception as ex:
             return Response({"error": str(ex)}, status=status.HTTP_400_BAD_REQUEST)
 
-        return Response({"message": "success", "rooms": [room.name for room in rooms]}, status=status.HTTP_201_CREATED)
+        return Response({"message": "success", "rooms": [room.name for room in rooms], "id": instance.id},
+                        status=status.HTTP_201_CREATED)

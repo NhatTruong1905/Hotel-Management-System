@@ -59,12 +59,14 @@ REST_FRAMEWORK = {
     )
 }
 
+MY_IP_ADDRESS = "192.168.2.10"
+MY_PORT = "8000"
 
 VNPAY_CONFIG = {
-    "vnp_TmnCode": "XEKV2LQ4",  
+    "vnp_TmnCode": "XEKV2LQ4",
     "vnp_HashSecret": "BYT49PXFS4A648ORRNL8QC7HCBFD10MW",
     "vnp_Url": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html",
-    "vnp_ReturnUrl": "http://localhost:3000/api/vnpay/callback/",
+    "vnp_ReturnUrl": f"http://{MY_IP_ADDRESS}:{MY_PORT}/api/vnpay/callback/",
 }
 
 CORS_ALLOW_ALL_ORIGINS = True
@@ -101,7 +103,6 @@ DATABASES = {
         'HOST': ''
     }
 }
-
 
 import pymysql
 
@@ -158,4 +159,3 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
-
