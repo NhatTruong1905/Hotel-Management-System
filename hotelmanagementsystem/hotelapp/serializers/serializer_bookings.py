@@ -32,17 +32,17 @@ class CustomerSerializer(serializers.ModelSerializer):
 
 
 class BookingSerializer(serializers.ModelSerializer):
-    rooms = BookingRoomSerializer(many=True)
-    services = BookingServiceSerializer(many=True, required=False)
+    booking_rooms = BookingRoomSerializer(many=True)
+    booking_services = BookingServiceSerializer(many=True, required=False)
     customer = CustomerSerializer()
 
     class Meta:
         model = Booking
-        fields = ["check_in", "check_out", "status", "rooms", "services", "customer", "special_request"]
+        fields = ["check_in", "check_out", "status", "booking_rooms", "booking_services", "customer", "special_request"]
 
     def create(self, validated_data):
-        rooms_data = validated_data.pop("rooms")
-        services_data = validated_data.pop("services", [])
+        rooms_data = validated_data.pop("booking_rooms")
+        services_data = validated_data.pop("booking_services", [])
         customer_data = validated_data.pop("customer")
 
         customer, _ = Customer.objects.get_or_create(**customer_data)
