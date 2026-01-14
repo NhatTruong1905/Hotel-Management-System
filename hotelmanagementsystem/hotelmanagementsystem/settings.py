@@ -59,14 +59,13 @@ REST_FRAMEWORK = {
     )
 }
 
-MY_IP_ADDRESS = "192.168.2.10"
-MY_PORT = "8000"
+IP_NETWORK = '192.168.2.10'
 
 VNPAY_CONFIG = {
-    "vnp_TmnCode": "XEKV2LQ4",
-    "vnp_HashSecret": "BYT49PXFS4A648ORRNL8QC7HCBFD10MW",
+    "vnp_TmnCode": "341OBPSG",
+    "vnp_HashSecret": "YRK2L61R2ZPXE0L9OJGJB1ITRIS54X5W",
     "vnp_Url": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html",
-    "vnp_ReturnUrl": f"http://{MY_IP_ADDRESS}:{MY_PORT}/api/vnpay/callback/",
+    "vnp_ReturnUrl": f"https://{IP_NETWORK}:8000/api/payments/vnpay-return",
 }
 
 CORS_ALLOW_ALL_ORIGINS = True

@@ -12,10 +12,12 @@ class BookingRoomSerializer(serializers.ModelSerializer):
         model = BookingRoom
         fields = ["room", "price_room"]
 
+
 class BookingServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = BookingService
         fields = ["service", "price_service"]
+
 
 class CustomerSerializer(serializers.ModelSerializer):
     class Meta:
@@ -40,8 +42,8 @@ class BookingSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Booking
-        fields = ["check_in", "check_out", "status", "status_id", "booking_rooms", "booking_services", "customer", "special_request", "created_date"]
-
+        fields = ["id", "check_in", "check_out", "status", "status_id", "booking_rooms", "booking_services", "customer",
+                  "special_request", "created_date"]
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
@@ -77,7 +79,7 @@ class BookingSerializer(serializers.ModelSerializer):
             BookingRoom.objects.create(booking=booking, room=room["room"], price_room=room["price_room"])
 
         for service in services_data:
-            BookingService.objects.create(booking=booking, service=service["service"], price_service=service["price_service"])
-
+            BookingService.objects.create(booking=booking, service=service["service"],
+                                          price_service=service["price_service"])
 
         return booking

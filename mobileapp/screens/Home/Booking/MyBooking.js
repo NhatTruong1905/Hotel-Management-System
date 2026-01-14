@@ -6,7 +6,6 @@ import MyStyles from "../../../styles/MyStyles";
 import { ActivityIndicator, IconButton } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 
-
 const MyBooking = () => {
 	const [bookings, setBookings] = useState([]);
 	const [loading, setLoading] = useState(false);

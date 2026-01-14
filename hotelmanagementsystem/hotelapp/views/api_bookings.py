@@ -14,7 +14,6 @@ class BookingViewSet(viewsets.ViewSet, generics.CreateAPIView, generics.ListAPIV
 
     permission_classes = [permissions.IsAuthenticated]
 
-
     def get_queryset(self):
         queryset = self.queryset.filter_by_user(user_id=self.request.user.id)
         return queryset
@@ -63,5 +62,5 @@ class BookingViewSet(viewsets.ViewSet, generics.CreateAPIView, generics.ListAPIV
         except Exception as ex:
             return Response({"error": str(ex)}, status=status.HTTP_400_BAD_REQUEST)
 
-        return Response({"message": "success", "rooms": [room.name for room in rooms], "id": instance.id},
+        return Response({"message": "success", "rooms": [room.name for room in rooms]},
                         status=status.HTTP_201_CREATED)

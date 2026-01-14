@@ -20,8 +20,9 @@ export const endpoints = {
         return `/room-types/${typeId}/date_busy/`
     },
     "services": "/services/",
-    "bookings": "/bookings/", 
-    "payments": "/payments/qr/"
+    "bookings": "/bookings/",
+    "payments": "/payments/vnpay-create/",
+    "payments-update": "/payments/vnpay-update/",
 }
 
 export const authAPIs = (token) => {
