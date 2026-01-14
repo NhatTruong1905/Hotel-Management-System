@@ -10,7 +10,7 @@ const BookingDate = (props) => {
     const [checkOut, setCheckOut] = useState(new Date(new Date().setDate(new Date().getDate() + 2)));
     const [type, setType] = useState(null);
     const [showDate, setShowDate] = useState(false);
-    const [numberRooms, setNumberRooms] = useState(0);
+    const [numberRooms, setNumberRooms] = useState(1);
     const [dateBusy, setDateBusy] = useState({});
     const [count, setCount] = useState(1);
     const MIN = 1;

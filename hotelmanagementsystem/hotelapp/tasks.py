@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from celery import shared_task
 from django.core.mail import EmailMultiAlternatives
 from django.db import OperationalError
@@ -47,8 +49,8 @@ def send_mail_booking(self, data):
 
         context = {
             'customer_name': data["customer"]["full_name"],
-            'check_in': data['check_in'],
-            'check_out': data['check_out'],
+            'check_in': datetime.strftime(check_in, "%d-%m-%Y"),
+            'check_out': datetime.strftime(check_out, "%d-%m-%Y"),
             'rooms': data['booking_rooms'],
             'services': data['booking_services'],
             'total_price': "{:,.0f}".format(total_rooms + total_services),
@@ -66,6 +68,6 @@ def send_mail_booking(self, data):
         )
         email.attach_alternative(html_content, "text/html")
         email.send()
-
+        print("Send mail success")
     except Exception as exc:
         raise self.retry(exc=exc, countdown=60*3, max_retries=3)
