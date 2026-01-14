@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, RefreshControl, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import APIs, { authAPIs, endpoints } from "../../../utils/APIs";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import MyStyles from "../../../styles/MyStyles";
@@ -75,13 +75,28 @@ const MyBooking = () => {
 		</TouchableOpacity>
     );
 
+	const EmptyBooking = () => (
+		<View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', marginTop: 100, paddingHorizontal: 40 }}>
+			<Text style={{ fontSize: 18, fontWeight: '700', color: '#333', marginBottom: 8 }}>Chưa có booking nào!</Text>
+			<Text style={{ fontSize: 14, color: '#777', textAlign: 'center', lineHeight: 20}}>
+				Có vẻ như bạn chưa thực hiện đặt phòng nào. Hãy khám phá các phòng trống và bắt đầu chuyến đi của mình nhé.
+			</Text>
+		</View>
+	);
+
     return (
         <View style={[MyStyles.padding, MyStyles.justifyContent, {marginBottom: 30}]}>
-			<IconButton icon="refresh" iconColor="black" size={35} onPress={() => setReload(true)} />
-			{loading && (<ActivityIndicator size="large" style={{ margin: 10 }} />)}
             <FlatList
                 data={bookings}
                 renderItem={renderItem}
+				ListEmptyComponent={() => <EmptyBooking />}
+				contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }}
+				refreshControl={
+					<RefreshControl
+						refreshing={loading} 
+						onRefresh={() => setReload(true)}
+					/>
+				}
             />
         </View>
     );
