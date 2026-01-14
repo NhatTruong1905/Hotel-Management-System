@@ -56,6 +56,7 @@ def send_mail_booking(self, data):
             'total_price': "{:,.0f}".format(total_rooms + total_services),
             'days': days,
             'room_type': data["room_type"],
+            'special_request': data["special_request"],
         }
 
         html_content = render_to_string('emails/booking_confirm.html', context)
