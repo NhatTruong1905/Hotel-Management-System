@@ -78,8 +78,7 @@ class PaymentView(viewsets.ViewSet):
 
                     with transaction.atomic():
                         booking = Booking.objects.get(id=booking_id)
-
-                        if booking.status_id != 2:
+                        if booking.status_id == 1:
                             booking.status_id = 2
                             booking.save()
 

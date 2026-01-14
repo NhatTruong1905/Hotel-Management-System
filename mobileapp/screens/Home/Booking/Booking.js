@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, View } from "react-native"
+import { FlatList, StyleSheet, View, RefreshControl } from "react-native"
 import BookingDate from "../../../components/BookingDate";
 import { useEffect, useState } from "react";
 import BookingService from "../../../components/BookingServices";
@@ -56,11 +56,11 @@ const Booking = ({ route }) => {
             setErrMsg(true);
             return false;
         }
-        if (!isEmailValid) {
+        if (!isEmailValid()) {
             setErrMsg(true);
             return false;
         }
-        if (!isPhoneValid) {
+        if (!isPhoneValid()) {
             setErrMsg(true);
             return false;
         }
@@ -121,39 +121,49 @@ const Booking = ({ route }) => {
     }, [numberRooms, totalPriceService])
 
     return (
-        <>
-            <ScrollView>
-                <BookingDate setUpdateDate={setUpdateDate} updateDate={updateDate} setCount={setCount} name={route.params.name} typeId={route.params.typeId} setNumberRooms={setNumberRooms} setCheckIn={setCheckIn} setCheckOut={setCheckOut} />
-                <BookingService setTotalPriceService={setTotalPriceService} setSelectedServices={setSelectedServices} />
-                <CustomerForm errMsg={errMsg} setCustomer={setCustomer} />
-                <View style={[MyStyles.padding]}>
-                    <TextInput
-                        label="Yêu cầu đặc biệt (không bắt buộc)"
-                        value={specialRequest}
-                        onChangeText={setSpecialRequest}
-                        mode="outlined"
-                        multiline={true}
-                        numberOfLines={4}
-                        left={<TextInput.Icon icon="comment-text-outline" />}
-                        style={{ marginBottom: 5, backgroundColor: "#fff", minHeight: 100 }}
-                    />
-                </View>
-                <View style={[MyStyles.padding]}>
-                    {numberRooms > 0 ?
-                    (
-                    <>
-                    <Text style={{ fontWeight: 'bold', color: '#1976D2', fontSize: 20, marginBottom: 10 }}>Tổng tiền: {(route.params.price * count * Math.floor(Math.abs((new Date(checkIn) - new Date(checkOut)) / (1000 * 60 * 60 * 24))) + totalPriceService).toLocaleString()} VNĐ</Text>
-                    <Button loading={loading} disabled={loading} onPress={() => {save(); setUpdateDate(true)}} style={[MyStyles.padding, {marginBottom: 25}]} labelStyle={{ fontWeight: 700, fontSize: 15 }} mode="contained" buttonColor="#1A237E">ĐẶT PHÒNG NGAY</Button>
-                    </>
-                    )
-                    :
-                    (
-                    <Button disabled={true} style={[MyStyles.padding, {marginBottom: 25}]} labelStyle={{ fontWeight: 700, fontSize: 15 }} mode="contained" buttonColor="#9E9E9E">ĐẶT PHÒNG NGAY</Button>
-                    )
-                    }
-                </View>
-            </ScrollView>
-        </>
+        <FlatList
+            data={[]}
+            renderItem={null}
+            ListHeaderComponent={
+                <>
+                    <BookingDate setUpdateDate={setUpdateDate} updateDate={updateDate} setCount={setCount} name={route.params.name} typeId={route.params.typeId} setNumberRooms={setNumberRooms} setCheckIn={setCheckIn} setCheckOut={setCheckOut} />
+                    <BookingService setTotalPriceService={setTotalPriceService} setSelectedServices={setSelectedServices} />
+                    <CustomerForm errMsg={errMsg} setCustomer={setCustomer} />
+                    <View style={[MyStyles.padding]}>
+                        <TextInput
+                            label="Yêu cầu đặc biệt (không bắt buộc)"
+                            value={specialRequest}
+                            onChangeText={setSpecialRequest}
+                            mode="outlined"
+                            multiline={true}
+                            numberOfLines={4}
+                            left={<TextInput.Icon icon="comment-text-outline" />}
+                            style={{ marginBottom: 5, backgroundColor: "#fff", minHeight: 100 }}
+                        />
+                    </View>
+                    <View style={[MyStyles.padding]}>
+                        {numberRooms > 0 ?
+                        (
+                        <>
+                        <Text style={{ fontWeight: 'bold', color: '#1976D2', fontSize: 20, marginBottom: 10 }}>Tổng tiền: {(route.params.price * count * Math.max(1, Math.ceil(Math.abs(new Date(checkOut) - new Date(checkIn)) / (1000 * 60 * 60 * 24))) + totalPriceService).toLocaleString()} VNĐ</Text>
+                        <Button loading={loading} disabled={loading} onPress={() => {save(); setUpdateDate(true)}} style={[MyStyles.padding, {marginBottom: 25}]} labelStyle={{ fontWeight: 700, fontSize: 15 }} mode="contained" buttonColor="#1A237E">ĐẶT PHÒNG NGAY</Button>
+                        </>
+                        )
+                        :
+                        (
+                        <Button disabled={true} style={[MyStyles.padding, {marginBottom: 25}]} labelStyle={{ fontWeight: 700, fontSize: 15 }} mode="contained" buttonColor="#9E9E9E">ĐẶT PHÒNG NGAY</Button>
+                        )
+                        }
+                    </View>
+                </>
+            }
+            refreshControl={
+                <RefreshControl
+                    refreshing={loading}
+                    onRefresh={() => setUpdateDate(true)}
+                />
+            }
+        />
     )
 }
 
