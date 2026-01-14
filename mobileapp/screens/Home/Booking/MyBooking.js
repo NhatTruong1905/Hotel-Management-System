@@ -78,15 +78,10 @@ const MyBooking = () => {
     return (
         <View style={[MyStyles.padding, MyStyles.justifyContent, {marginBottom: 30}]}>
 			<IconButton icon="refresh" iconColor="black" size={35} onPress={() => setReload(true)} />
+			{loading && (<ActivityIndicator size="large" style={{ margin: 10 }} />)}
             <FlatList
                 data={bookings}
                 renderItem={renderItem}
-				ListFooterComponent={
-                    loading && (
-                        <ActivityIndicator size="large" style={{ margin: 10 }} />
-                    )
-                }
-				ListEmptyComponent={() => <Text style={{fontSize: 30, fontWeight: "bold"}}>Không có booking nào!</Text>}
             />
         </View>
     );

@@ -61,7 +61,9 @@ const RoomTypes = ({ roomGroupId }) => {
     };
 
     useEffect(() => {
-        const timer = setTimeout(loadRooms, 500);
+        const timer = setTimeout(() => {
+            loadRooms();
+        }, 500);
         return () => clearTimeout(timer);
     }, [q, page, roomGroupId, filterMinPrice, filterMaxPrice]);
 

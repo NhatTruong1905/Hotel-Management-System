@@ -15,7 +15,7 @@ const Booking = ({ route }) => {
     const [checkIn, setCheckIn] = useState(new Date(new Date().setDate(new Date().getDate() + 1)));
     const [checkOut, setCheckOut] = useState(new Date(new Date().setDate(new Date().getDate() + 2)));
     const [selectedServices, setSelectedServices] = useState([]);
-    const [numberRooms, setNumberRooms] = useState(0);
+    const [numberRooms, setNumberRooms] = useState(1);
     const [count, setCount] = useState(1);
     const [totalPriceService, setTotalPriceService] = useState(0);
     const [errMsg, setErrMsg] = useState(false)
@@ -142,7 +142,7 @@ const Booking = ({ route }) => {
                     {numberRooms > 0 ?
                     (
                     <>
-                    <Text style={{ fontWeight: 'bold', color: '#1976D2', fontSize: 20, marginBottom: 10 }}>Tổng tiền: {(route.params.price * count * Math.max(1, Math.ceil((new Date(checkIn) - new Date(checkOut)) / 86400000)) + totalPriceService).toLocaleString()} VNĐ</Text>
+                    <Text style={{ fontWeight: 'bold', color: '#1976D2', fontSize: 20, marginBottom: 10 }}>Tổng tiền: {(route.params.price * count * Math.floor(Math.abs((new Date(checkIn) - new Date(checkOut)) / (1000 * 60 * 60 * 24))) + totalPriceService).toLocaleString()} VNĐ</Text>
                     <Button loading={loading} disabled={loading} onPress={() => {save(); setUpdateDate(true)}} style={[MyStyles.padding, {marginBottom: 25}]} labelStyle={{ fontWeight: 700, fontSize: 15 }} mode="contained" buttonColor="#1A237E">ĐẶT PHÒNG NGAY</Button>
                     </>
                     )
