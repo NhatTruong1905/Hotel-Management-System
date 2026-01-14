@@ -66,14 +66,21 @@ REST_FRAMEWORK = {
     )
 }
 
-IP_NETWORK = '192.168.2.10'
+# IP_NETWORK = '192.168.2.10'
+IP_NETWORK = '192.168.1.3'
 
 VNPAY_CONFIG = {
     "vnp_TmnCode": "341OBPSG",
     "vnp_HashSecret": "YRK2L61R2ZPXE0L9OJGJB1ITRIS54X5W",
     "vnp_Url": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html",
-    "vnp_ReturnUrl": f"https://{IP_NETWORK}:8000/api/payments/vnpay-return",
+    "vnp_ReturnUrl": f"http://{IP_NETWORK}:8000/payments/vnpay-return",
 }
+
+# Ngân hàng	NCB
+# Số thẻ	9704198526191432198
+# Tên chủ thẻ	NGUYEN VAN A
+# Ngày phát hành	07/15
+# Mật khẩu OTP	123456
 
 CORS_ALLOW_ALL_ORIGINS = True
 

@@ -7,11 +7,11 @@ import { authAPIs, endpoints } from "../../../utils/APIs";
 import { useNavigation } from "@react-navigation/native";
 import { WebView } from 'react-native-webview';
 
-const RETURN_URL_CHECK = "api/payments/vnpay-return"
+const RETURN_URL_CHECK = "payments/vnpay-return"
 
 const BookingDetail = ({ route }) => {
     const data = route.params.data;
-    const totalDay = new Date(data.check_out).getDate() - new Date(data.check_in).getDate();
+    const totalDay = Math.max(1, Math.ceil(Math.abs(new Date(data.check_out) - new Date(data.check_in)) / (1000 * 60 * 60 * 24)));
     const price_rooms = data.booking_rooms[0].price_room * data.booking_rooms.length * totalDay;
     const price_services = data.booking_services?.reduce((sum, current) => sum + current.price_service, 0) || 0;
     const totalAmount = price_rooms + price_services
