@@ -3,8 +3,8 @@ import axios from "axios"
 
 // const BASE_URL = "http://127.0.0.1:8000/";
 // const BASE_URL = "http://192.168.1.4:8000/";
-const BASE_URL  = "http://192.168.1.3:8000/";
-// const BASE_URL = "http://192.168.106.1:8000/";
+// const BASE_URL  = "http://192.168.1.3:8000/";
+const BASE_URL = "http://192.168.2.10:8000/";
 
 
 export const endpoints = {
@@ -20,7 +20,9 @@ export const endpoints = {
         return `/room-types/${typeId}/date_busy/`
     },
     "services": "/services/",
-    "bookings": "/bookings/"
+    "bookings": "/bookings/",
+    "payments": "/payments/vnpay-create/",
+    "payments-update": "/payments/vnpay-update/",
 }
 
 export const authAPIs = (token) => {

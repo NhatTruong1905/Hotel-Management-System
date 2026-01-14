@@ -225,9 +225,93 @@ class PaymentMethodAdmin(admin.ModelAdmin):
 class PaymentAdmin(admin.ModelAdmin):
     list_display = ['type', 'booking', 'created_date', 'status']
 
+    def has_module_permission(self, request):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        if request.user.is_staff and request.user.role.role == "Lễ tân":
+            return True
+        return False
+
+    def has_view_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_add_permission(self, request):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_change_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_delete_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return False
+
 
 class InvoiceAdmin(admin.ModelAdmin):
     list_display = ['total', 'created_date', 'booking']
+
+    def has_module_permission(self, request):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        if request.user.is_staff and request.user.role.role == "Lễ tân":
+            return True
+        return False
+
+    def has_view_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_add_permission(self, request):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_change_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return request.user.role and request.user.role.role == 'Lễ tân'
+
+    def has_delete_permission(self, request, obj=None):
+        if not request.user.is_authenticated:
+            return False
+
+        if request.user.is_superuser:
+            return True
+        return False
 
 
 class HotelManagementSystemAdminSite(admin.AdminSite):

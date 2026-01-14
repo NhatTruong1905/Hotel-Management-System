@@ -88,7 +88,7 @@ const Booking = ({ route }) => {
             if (token) {
                 const res = await authAPIs(token).post(endpoints["bookings"], data);
                 console.log(res.data);
-                // nav.navigate('MainTabs', { screen: 'MyBooking' });
+                nav.navigate('MainTabs', { screen: 'MyBooking' });
             }
         }
         catch (ex) {

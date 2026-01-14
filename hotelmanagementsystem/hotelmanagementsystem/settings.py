@@ -66,6 +66,15 @@ REST_FRAMEWORK = {
     )
 }
 
+IP_NETWORK = '192.168.2.10'
+
+VNPAY_CONFIG = {
+    "vnp_TmnCode": "341OBPSG",
+    "vnp_HashSecret": "YRK2L61R2ZPXE0L9OJGJB1ITRIS54X5W",
+    "vnp_Url": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html",
+    "vnp_ReturnUrl": f"https://{IP_NETWORK}:8000/api/payments/vnpay-return",
+}
+
 CORS_ALLOW_ALL_ORIGINS = True
 
 ROOT_URLCONF = 'hotelmanagementsystem.urls'
@@ -95,12 +104,11 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'hoteldb',
         'USER': 'root',
-        'PASSWORD': 'tuannv0505',
-        # 'PASSWORD': 'root@123',
+        # 'PASSWORD': 'tuannv0505',
+        'PASSWORD': 'root@123',
         'HOST': ''
     }
 }
-
 
 import pymysql
 
@@ -157,4 +165,3 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
-
